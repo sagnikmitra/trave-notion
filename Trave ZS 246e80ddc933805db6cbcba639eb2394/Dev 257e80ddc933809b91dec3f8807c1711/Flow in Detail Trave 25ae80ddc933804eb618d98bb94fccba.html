@@ -1,0 +1,706 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Flow in Detail | Trave</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 111, 200, 0.09);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(232, 242, 250, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 99, 174, 0.172); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="25ae80dd-c933-804e-b618-d98bb94fccba" class="page sans"><header><div class="page-header-icon undefined"><span class="icon">🧳</span></div><h1 class="page-title">Flow in Detail | Trave</h1><p class="page-description"></p></header><div class="page-body"><h2 id="25ae80dd-c933-808e-9812-f2b86b0dda15" class=""><strong>1) Scope &amp; Goals</strong></h2><ul id="25ae80dd-c933-8034-83f3-ec8763f92142" class="bulleted-list"><li style="list-style-type:disc"><strong>Purpose:</strong> Manage end‑to‑end bookings for <strong>tickets (air/rail/bus) and hotels</strong>, customers, payments, receivables/payables, refunds, and booking history.</li></ul><ul id="25ae80dd-c933-80e8-8b14-f389adc19f86" class="bulleted-list"><li style="list-style-type:disc"><strong>MVP Channels:</strong> Web app (Admin/Operator).</li></ul><ul id="25ae80dd-c933-801b-81d9-ecd1d3532ced" class="bulleted-list"><li style="list-style-type:disc"><strong>Core principle:</strong> <strong>Zero hard‑mandatory fields</strong> in Booking (operators can capture minimal info and refine later).</li></ul><ul id="25ae80dd-c933-8041-80be-d36add5f9589" class="bulleted-list"><li style="list-style-type:disc"><strong>Also in scope (added):</strong><ul id="25ae80dd-c933-8025-b1c6-dc58bfa43af9" class="bulleted-list"><li style="list-style-type:circle"><strong>Combined journeys / packages</strong> (e.g., flight + hotel in one order).</li></ul><ul id="25ae80dd-c933-80cb-bb95-f92ee7d344c1" class="bulleted-list"><li style="list-style-type:circle"><strong>AI extract + manual override</strong> on uploads (tickets, hotel vouchers).</li></ul><ul id="25ae80dd-c933-8078-947f-eda9e2309972" class="bulleted-list"><li style="list-style-type:circle"><strong>Richer ledger</strong> (Expense, To Receive, To Pay, Refunds In/Out, Payments In/Out) with <strong>invariants</strong>.</li></ul><ul id="25ae80dd-c933-8094-8793-f14231cf316b" class="bulleted-list"><li style="list-style-type:circle"><strong>Remarks everywhere</strong> (descriptive text).</li></ul></li></ul><hr id="25ae80dd-c933-80d9-917c-db5085c6f2d7"/><h2 id="25ae80dd-c933-809d-a50a-d2ecc4dcccb6" class=""><strong>2) Personas</strong></h2><ul id="25ae80dd-c933-804f-9f92-ff539c9b64e7" class="bulleted-list"><li style="list-style-type:disc"><strong>Operator/Agent:</strong> Creates bookings, edits customers, records payments/refunds.</li></ul><ul id="25ae80dd-c933-800b-856e-e0b534e42342" class="bulleted-list"><li style="list-style-type:disc"><strong>Admin:</strong> Config, audit, ledgers, reports, masters.</li></ul><ul id="25ae80dd-c933-801b-9d24-c931a49a0711" class="bulleted-list"><li style="list-style-type:disc"><strong>Accountant (optional):</strong> Reconciliation &amp; statements.</li></ul><ul id="25ae80dd-c933-8018-9ee0-d4dca16d4c2a" class="bulleted-list"><li style="list-style-type:disc"><strong> Finance/Cashier:</strong> Posts payouts, settles refunds, closes day.</li></ul><ul id="25ae80dd-c933-80e0-91b2-fb9bce16a242" class="bulleted-list"><li style="list-style-type:disc"><strong> Read‑only/Viewer:</strong> Can view bookings &amp; statements without edit.</li></ul><hr id="25ae80dd-c933-8097-8b92-cce80bc3adae"/><h2 id="25ae80dd-c933-80d9-865e-f5d9625eb9f0" class=""><strong>3) Modules &amp; Key Requirements</strong></h2><h3 id="25ae80dd-c933-804a-a30a-eddbb701b7bb" class=""><strong>3.1 Booking</strong></h3><p id="25ae80dd-c933-80e8-8cdf-f404bb716c4e" class=""><strong>Create booking</strong></p><ul id="25ae80dd-c933-80fb-8c5b-e3a69a64d72a" class="bulleted-list"><li style="list-style-type:disc"><strong>Input modes:</strong><ul id="25ae80dd-c933-80d7-98b8-d2b3e24dde36" class="bulleted-list"><li style="list-style-type:circle"><strong>AI Extract → Manual Review:</strong> Upload ticket/hotel voucher (PDF/JPG/PNG) → extracted fields shown → operator edits.</li></ul><ul id="25ae80dd-c933-80fd-a7cb-c0448c2da378" class="bulleted-list"><li style="list-style-type:circle"><strong>Fully Manual:</strong> Single form (combined field set).</li></ul></li></ul><ul id="25ae80dd-c933-805e-a64e-e6620195db2f" class="bulleted-list"><li style="list-style-type:disc"><strong>Customer selection:</strong> Choose from dropdown <strong>or</strong> <strong>Add Inline</strong> (stores only name; rest editable later).</li></ul><ul id="25ae80dd-c933-8056-9ec5-cbea80b772dc" class="bulleted-list"><li style="list-style-type:disc"><strong>No mandatory fields</strong> in booking details.</li></ul><ul id="25ae80dd-c933-80bc-bff2-ee7e7e66228c" class="bulleted-list"><li style="list-style-type:disc"><strong>Remarks (long text)</strong> present on Booking create/edit.</li></ul><ul id="25ae80dd-c933-8036-92f4-d8211d35cf96" class="bulleted-list"><li style="list-style-type:disc"><strong>Advanced Paid input</strong> available at creation (default <strong>0</strong>).</li></ul><ul id="25ae80dd-c933-8074-acf1-d5a25ab43346" class="bulleted-list"><li style="list-style-type:disc"><strong>Auto‑derive</strong> initial financial entries from story logic (see §4 Ledger Logic).</li></ul><ul id="25ae80dd-c933-8095-847e-e030073e7a7d" class="bulleted-list"><li style="list-style-type:disc"><strong> Duplicate detection:</strong> Hash on file + key fields (PNR/Ticket No., journey date, customer) to warn against duplicates.</li></ul><ul id="25ae80dd-c933-80e1-8743-c3f431ced2b7" class="bulleted-list"><li style="list-style-type:disc"><strong> Status state machine:</strong> {Draft → Pending Payment (opt) → Confirmed/Ticketed → Completed/Travelled → Cancelled → Refunded → Closed}. Hotels: {Draft → Booked → Checked‑in → Checked‑out → Cancelled → Refunded → Closed}.</li></ul><ul id="25ae80dd-c933-8034-a788-c372fd4efb28" class="bulleted-list"><li style="list-style-type:disc"><strong> Multi‑leg tickets:</strong> Support outbound/return under same booking (optional).</li></ul><p id="25ae80dd-c933-80b9-a724-ee1b38bef206" class=""><strong>Edit booking</strong></p><ul id="25ae80dd-c933-8083-8808-f3c8f4075f93" class="bulleted-list"><li style="list-style-type:disc">Any field editable later; edits are <strong>audit‑logged</strong>.</li></ul><ul id="25ae80dd-c933-80b2-b406-cfb40d64c0db" class="bulleted-list"><li style="list-style-type:disc"><strong>Repeat Booking:</strong> Button copies prior booking into a new draft (editable).</li></ul><ul id="25ae80dd-c933-80bb-a76a-f44e18473461" class="bulleted-list"><li style="list-style-type:disc"><strong>Return Booking:</strong> Button creates opposite journey (From/To swapped) as new draft (tickets only).</li></ul><p id="25ae80dd-c933-80de-b5b0-e10cdc6621c1" class=""><strong>Acceptance criteria (AC)</strong></p><ul id="25ae80dd-c933-80c4-8a4d-c9a5513fb92c" class="bulleted-list"><li style="list-style-type:disc"><em>Given</em> operator uploads a ticket, <em>when</em> AI extraction succeeds, <em>then</em> fields show in a unified edit form.</li></ul><ul id="25ae80dd-c933-80d5-8940-f2d9b55ba422" class="bulleted-list"><li style="list-style-type:disc"><em>Given</em> operator clicks “Add Inline Customer”, <em>when</em> only a name is entered, <em>then</em> create a minimal customer record and bind it to the booking.</li></ul><ul id="25ae80dd-c933-8081-89bb-d88c1f12a575" class="bulleted-list"><li style="list-style-type:disc"><em>Given</em> Advanced Paid is entered, <em>then</em> create corresponding ledger entries (see §4).</li></ul><ul id="25ae80dd-c933-80ff-b70f-f7dc2e5bb966" class="bulleted-list"><li style="list-style-type:disc"><em>Given</em> a PNR already exists for same date &amp; customer, <em>then</em> system warns for potential duplicate.</li></ul><hr id="25ae80dd-c933-80fa-9f3e-c2a73b4c0448"/><h3 id="25ae80dd-c933-805c-ac64-ce351b66b29a" class=""><strong>3.2 Customers</strong></h3><p id="25ae80dd-c933-808a-8863-ef03ca39aa64" class=""><strong>Customer master</strong></p><ul id="25ae80dd-c933-8081-976e-d8d7b51708bb" class="bulleted-list"><li style="list-style-type:disc">Minimal record allowed (name only when added inline).</li></ul><ul id="25ae80dd-c933-802e-9300-c272de82d3e4" class="bulleted-list"><li style="list-style-type:disc">Extended fields editable later (phone, email, GSTIN, address, notes).</li></ul><ul id="25ae80dd-c933-80ac-8272-f64a592fd26f" class="bulleted-list"><li style="list-style-type:disc"><strong>Customer Booking History</strong>: list of bookings with quick actions (<strong>Repeat</strong>, <strong>Return</strong>).</li></ul><ul id="25ae80dd-c933-808c-8862-c1d3175627c0" class="bulleted-list"><li style="list-style-type:disc">Customer aggregates: <strong>Customer to Receive</strong>, <strong>Customer to Pay</strong>, <strong>Customer Advance Balance</strong>.</li></ul><ul id="25ae80dd-c933-8000-8702-d05105314aee" class="bulleted-list"><li style="list-style-type:disc"><strong>Remarks</strong> field.</li></ul><ul id="25ae80dd-c933-80fc-a63e-d60092137d41" class="bulleted-list"><li style="list-style-type:disc"><strong> Tags/Segments:</strong> Corporate/Leisure/VIP; source channel; preferred vendors.</li></ul><p id="25ae80dd-c933-8031-8914-e90e06a15677" class=""><strong>AC</strong></p><ul id="25ae80dd-c933-80f8-bae6-f1186e889bbe" class="bulleted-list"><li style="list-style-type:disc"><em>Given</em> customer created inline, <em>then</em> record appears in the Customers list with status “Partial”.</li></ul><ul id="25ae80dd-c933-8055-a25b-ebcb264764c5" class="bulleted-list"><li style="list-style-type:disc"><em>Given</em> user updates details later, <em>then</em> status updates to “Complete”.</li></ul><hr id="25ae80dd-c933-80ef-80f4-e47cc6397c51"/><h3 id="25ae80dd-c933-8045-acd8-d75e05ae967e" class=""><strong>3.3 Payments &amp; Ledgers</strong></h3><p id="25ae80dd-c933-808a-99cf-f54535ac62f9" class=""><strong>Categories</strong></p><ul id="25ae80dd-c933-8096-b928-c76493fd6e72" class="bulleted-list"><li style="list-style-type:disc"><strong>To Receive</strong> (customer owes you)</li></ul><ul id="25ae80dd-c933-804a-9e02-ca63ecc7eaaf" class="bulleted-list"><li style="list-style-type:disc"><strong>To Pay</strong> (you owe vendor/partner)</li></ul><ul id="25ae80dd-c933-808b-ae94-eedc47a2f386" class="bulleted-list"><li style="list-style-type:disc"><strong>Expense</strong> (actual cost outgo)</li></ul><ul id="25ae80dd-c933-80b0-95f6-d3537e6c8ce6" class="bulleted-list"><li style="list-style-type:disc"><strong>Refund</strong> with <strong>Type</strong>:<ul id="25ae80dd-c933-80d6-bd05-cb10310fafad" class="bulleted-list"><li style="list-style-type:circle"><strong>Inbound</strong> (money expected from vendor)</li></ul><ul id="25ae80dd-c933-804a-87c1-f073888ba838" class="bulleted-list"><li style="list-style-type:circle"><strong>Outbound</strong> (money you pay to customer)</li></ul></li></ul><ul id="25ae80dd-c933-808d-ac06-ed2849fc5111" class="bulleted-list"><li style="list-style-type:disc"><strong>Payments</strong><ul id="25ae80dd-c933-8044-a1f0-fbf1af48250a" class="bulleted-list"><li style="list-style-type:circle"><strong>Payment In</strong> (from customer)</li></ul><ul id="25ae80dd-c933-80c1-9ada-eb5b281ebed1" class="bulleted-list"><li style="list-style-type:circle"><strong>Payment Out</strong> (to vendor / refund to customer)</li></ul></li></ul><p id="25ae80dd-c933-80d5-b77a-eb611e94909f" class=""><strong>Actions</strong></p><ul id="25ae80dd-c933-80a4-94cc-fcbe945bdd40" class="bulleted-list"><li style="list-style-type:disc">Record <strong>Received Payments</strong> (from customer).</li></ul><ul id="25ae80dd-c933-807d-a1d3-fb759debbf2f" class="bulleted-list"><li style="list-style-type:disc">Record <strong>Paid Payments</strong> (to vendor).</li></ul><ul id="25ae80dd-c933-80f1-ab22-e04ed43890bf" class="bulleted-list"><li style="list-style-type:disc">Record <strong>Refunds</strong> (Inbound/Outbound) and their <strong>settlement</strong>.</li></ul><ul id="25ae80dd-c933-8052-aa31-d657423c70b2" class="bulleted-list"><li style="list-style-type:disc">Every transaction has <strong>Remarks</strong>.</li></ul><p id="25ae80dd-c933-803b-a97c-e0d7af8229cd" class=""><strong> Ledger invariants</strong></p><ul id="25ae80dd-c933-8046-9120-c35580cba9d5" class="bulleted-list"><li style="list-style-type:disc">ToReceive + PaymentIn – OutboundRefund – WriteOffs = Outstanding receivable.</li></ul><ul id="25ae80dd-c933-80e2-b565-deee58315efa" class="bulleted-list"><li style="list-style-type:disc">ToPay + PaymentOut – InboundRefund – VendorCredits = Outstanding payable.</li></ul><ul id="25ae80dd-c933-805b-8d0f-e2b21eee51a2" class="bulleted-list"><li style="list-style-type:disc">Selling Price independent of Expense; <strong>Margin = Selling Price – Expense</strong>.</li></ul><ul id="25ae80dd-c933-8009-a603-f557d99829cf" class="bulleted-list"><li style="list-style-type:disc">Support <strong>over/under‑payments as advances</strong> (customer/vendor).</li></ul><p id="25ae80dd-c933-8068-bce8-c6028dd39892" class=""><strong> Options</strong></p><ul id="25ae80dd-c933-806e-a803-cc9efe2bfc0d" class="bulleted-list"><li style="list-style-type:disc">Multi‑currency (store currency, fx rate, home‑currency amount).</li></ul><ul id="25ae80dd-c933-8024-9c8e-f9c0ef3faf4d" class="bulleted-list"><li style="list-style-type:disc">Taxes (GST components), rounding rules.</li></ul><p id="25ae80dd-c933-8056-a8b1-cac2a64eb53d" class=""><strong>AC</strong></p><ul id="25ae80dd-c933-806e-813c-eed7d254052b" class="bulleted-list"><li style="list-style-type:disc"><em>Given</em> any financial action, <em>then</em> booking and customer/vendor aggregates update immediately.</li></ul><ul id="25ae80dd-c933-806a-be28-ce12cda062ed" class="bulleted-list"><li style="list-style-type:disc"><em>Given</em> mismatched over/under‑payments, <em>then</em> system shows deltas in <strong>To Receive/To Pay</strong> until settled.</li></ul><hr id="25ae80dd-c933-803f-b827-e984577c38d9"/><h3 id="25ae80dd-c933-8000-88bb-d3518f5cad60" class=""><strong>3.4 Refunds</strong></h3><ul id="25ae80dd-c933-80a1-b3ac-de5b73779b17" class="bulleted-list"><li style="list-style-type:disc">Each refund must specify <strong>direction</strong> (<strong>Inbound</strong> / <strong>Outbound</strong>).</li></ul><ul id="25ae80dd-c933-80b3-8d05-ea355278a237" class="bulleted-list"><li style="list-style-type:disc">Auto‑link refunds to the originating booking.</li></ul><ul id="25ae80dd-c933-806f-a1bf-cf446f87541d" class="bulleted-list"><li style="list-style-type:disc">Settlement flow (money actually moved) resolves <strong>To Receive / To Pay</strong> deltas.</li></ul><ul id="25ae80dd-c933-8068-a782-f207b9ea761d" class="bulleted-list"><li style="list-style-type:disc"><strong> Partial refunds:</strong> Allow partial vendor refunds (e.g., hotel 1‑night penalty).</li></ul><ul id="25ae80dd-c933-8076-9506-f680047eb7da" class="bulleted-list"><li style="list-style-type:disc"><strong> Credit‑shell (airline) support (optional):</strong> If vendor issues a credit rather than cash, record <strong>Vendor Credit</strong> ledger (usable against future Expense).</li></ul><p id="25ae80dd-c933-8037-bc9f-d9301df66455" class=""><strong>AC</strong></p><ul id="25ae80dd-c933-803c-a693-ed5a59dea094" class="bulleted-list"><li style="list-style-type:disc"><em>Given</em> Inbound Refund recorded, <em>then</em> vendor receivable increases until settlement.</li></ul><ul id="25ae80dd-c933-8068-acff-ca85a7f829c6" class="bulleted-list"><li style="list-style-type:disc"><em>Given</em> Outbound Refund paid, <em>then</em> <strong>To Pay (to customer)</strong> decreases accordingly.</li></ul><ul id="25ae80dd-c933-80c5-b669-d8c296646967" class="bulleted-list"><li style="list-style-type:disc"><em>Given</em> credit‑shell, <em>then</em> system stores a vendor credit balance selectable in future bookings.</li></ul><hr id="25ae80dd-c933-8054-a6e7-f838a83143cf"/><h3 id="25ae80dd-c933-80c8-b6f2-fd545938e234" class=""><strong>3.5 Reporting</strong></h3><ul id="25ae80dd-c933-8066-ae1c-d467f180f429" class="bulleted-list"><li style="list-style-type:disc"><strong>Booking Register</strong> (filters by date, customer, vendor, channel, status).</li></ul><ul id="25ae80dd-c933-809c-904d-f4aa5184f7d4" class="bulleted-list"><li style="list-style-type:disc"><strong>Customer Statement</strong> (opening → all movements → closing; with To Receive/To Pay).</li></ul><ul id="25ae80dd-c933-80a0-be4b-c096c9e465ef" class="bulleted-list"><li style="list-style-type:disc"><strong>Vendor Statement</strong> (opening → all movements → closing; with To Receive/To Pay).</li></ul><ul id="25ae80dd-c933-806e-abc8-efc6b5b7eaea" class="bulleted-list"><li style="list-style-type:disc"><strong>Aging</strong> for receivables/payables (e.g., 0–30/31–60/61–90/&gt;90).</li></ul><ul id="25ae80dd-c933-8079-a2eb-de9119c67dfe" class="bulleted-list"><li style="list-style-type:disc"><strong>Audit Log</strong> (who changed what, when).</li></ul><ul id="25ae80dd-c933-80d8-8221-f6039d35ae8f" class="bulleted-list"><li style="list-style-type:disc"> Margin report (Selling vs Expense by booking/vendor/customer).</li></ul><ul id="25ae80dd-c933-803f-9c89-f7c5c3b26016" class="bulleted-list"><li style="list-style-type:disc"> GST summary (output tax on selling, input tax on vendor bills) — optional in MVP.</li></ul><ul id="25ae80dd-c933-801c-a2ac-fb03db936efe" class="bulleted-list"><li style="list-style-type:disc"> Daily cash/UPI/bank reconciliation report.</li></ul><hr id="25ae80dd-c933-8059-a022-ceda917c0cfb"/><h3 id="25ae80dd-c933-80bf-8b7c-cf92f51bb9de" class=""><strong>3.6 Hotels (Added Module)</strong></h3><p id="25ae80dd-c933-80b2-ba93-d741d9f41b5a" class=""><strong>Create hotel booking</strong></p><ul id="25ae80dd-c933-80a3-81fd-d8704200b6e6" class="bulleted-list"><li style="list-style-type:disc">AI extract (voucher) or manual entry.</li></ul><ul id="25ae80dd-c933-8049-bfbb-e208a0ad333f" class="bulleted-list"><li style="list-style-type:disc">Fields: Hotel Name, City, Check‑in, Check‑out, <strong>Nights (auto)</strong>, Room Type, Rate/Night, Total Tariff, <strong>Selling Price</strong>, Vendor, Policy Notes, Remarks.</li></ul><ul id="25ae80dd-c933-8086-ab7c-e920fbaf3f53" class="bulleted-list"><li style="list-style-type:disc">Save without mandatory fields (Draft allowed).</li></ul><p id="25ae80dd-c933-8042-8cfe-f8b6f8e061aa" class=""><strong>Edit / Actions</strong></p><ul id="25ae80dd-c933-801c-9855-feecd5eae976" class="bulleted-list"><li style="list-style-type:disc">Audit‑logged edits.</li></ul><ul id="25ae80dd-c933-8027-bc75-f25dbf4edc69" class="bulleted-list"><li style="list-style-type:disc"><strong>Repeat</strong> booking (copy).</li></ul><ul id="25ae80dd-c933-8044-8208-cb02581be4bc" class="bulleted-list"><li style="list-style-type:disc"><strong>Return</strong> not applicable.</li></ul><p id="25ae80dd-c933-8046-9eb5-dbc76c7402a2" class=""><strong>Refunds &amp; policies</strong></p><ul id="25ae80dd-c933-80fb-b178-d4725d6f1da9" class="bulleted-list"><li style="list-style-type:disc">Partial refunds (night penalties), no‑show charges, prepaid/non‑ref rules.</li></ul><p id="25ae80dd-c933-80cd-af70-f7901baec9eb" class=""><strong>AC</strong></p><ul id="25ae80dd-c933-8003-a698-dbe1845a6e37" class="bulleted-list"><li style="list-style-type:disc"><em>Given</em> check‑in/out set, <em>then</em> Nights auto‑calculates.</li></ul><ul id="25ae80dd-c933-8046-98eb-cfde5259d63d" class="bulleted-list"><li style="list-style-type:disc"><em>Given</em> partial cancellation, <em>then</em> Inbound/Outbound Refunds reflect policy and adjust balances.</li></ul><hr id="25ae80dd-c933-8013-999e-eefe536d4153"/><h3 id="25ae80dd-c933-801a-b4ad-d1aa0d7d0448" class=""><strong>3.7 Vendors (Added Module)</strong></h3><ul id="25ae80dd-c933-800b-9012-e00b335f1e2c" class="bulleted-list"><li style="list-style-type:disc">Vendor master: id, name, type (agent/OTA/airline/rail/hotel), contact, GSTIN, settlement cycle, remarks.</li></ul><ul id="25ae80dd-c933-8081-9e63-d5f6ddafe899" class="bulleted-list"><li style="list-style-type:disc">Track <strong>Vendor To Receive/To Pay/Advance</strong>.</li></ul><ul id="25ae80dd-c933-80e8-a1c0-d5aa2208c9c5" class="bulleted-list"><li style="list-style-type:disc">Vendor Statements &amp; aging.</li></ul><ul id="25ae80dd-c933-800f-88c7-d443a0bee5a0" class="bulleted-list"><li style="list-style-type:disc">(Optional later) Attach vendor invoices/credit notes.</li></ul><hr id="25ae80dd-c933-80a2-93ee-f267a1dc71b1"/><h3 id="25ae80dd-c933-80e1-bc18-fbd2639b6a00" class=""><strong>3.8 Files &amp; AI Extraction (Added)</strong></h3><ul id="25ae80dd-c933-8058-b578-e3ec89e88dc2" class="bulleted-list"><li style="list-style-type:disc">Uploads stored with metadata: source, mime, hash, link to booking.</li></ul><ul id="25ae80dd-c933-805d-9f24-f9631ce73d4e" class="bulleted-list"><li style="list-style-type:disc">AI extraction stores JSON + confidence score.</li></ul><ul id="25ae80dd-c933-80ee-97a8-f50ef28032e7" class="bulleted-list"><li style="list-style-type:disc">Confidence thresholds: if &lt; threshold, highlight fields needing operator confirmation.</li></ul><ul id="25ae80dd-c933-8094-bdc4-f1a14cd0790f" class="bulleted-list"><li style="list-style-type:disc">Duplicate detection by file hash + business keys (PNR, ticket no., dates, customer).</li></ul><hr id="25ae80dd-c933-80de-af9a-f956340da9f7"/><h3 id="25ae80dd-c933-8051-8974-fa17c9984d31" class=""><strong>3.9 Notifications &amp; Tasks (Added)</strong></h3><ul id="25ae80dd-c933-8087-aca7-ec3d30fc4a50" class="bulleted-list"><li style="list-style-type:disc">Email/SMS/WhatsApp templates (optional MVP): booking confirmation, payment receipt, refund alerts.</li></ul><ul id="25ae80dd-c933-80a8-b01f-f638bbaa6269" class="bulleted-list"><li style="list-style-type:disc">Due reminders for pending receivables/payables.</li></ul><ul id="25ae80dd-c933-80f6-b88a-cb87f9595c8d" class="bulleted-list"><li style="list-style-type:disc">Queue engine for async AI extraction &amp; notifications (idempotent jobs).</li></ul><hr id="25ae80dd-c933-8029-9d8f-e3361781154f"/><h2 id="25ae80dd-c933-8011-9b1c-ce6687b539c6" class=""><strong>4) Ledger Logic (from your example, codified)</strong></h2><p id="25ae80dd-c933-8025-b755-d3f97f5c80e9" class=""><strong>Story replay (Tickets):</strong></p><p id="25ae80dd-c933-8091-a9fe-f91c937e3bd7" class="">Booking: “Sagnik CCU→BLR”, Ticket Price = <strong>2600</strong>, Vendor offers <strong>₹100 discount</strong> ⇒ <strong>Net Cost = 2400</strong>.</p><h3 id="25ae80dd-c933-80f0-8786-ef769f2c71e7" class=""><strong>Booking creation (Day 1)</strong></h3><ul id="25ae80dd-c933-805c-a981-cdb7b7d6143d" class="bulleted-list"><li style="list-style-type:disc"><strong>Expense</strong> = 2400 (your cost basis).</li></ul><ul id="25ae80dd-c933-8030-bfb8-f1ab88620312" class="bulleted-list"><li style="list-style-type:disc"><strong>To Receive (customer)</strong> = 2400 <em>(or Selling Price if defined)</em>.</li></ul><ul id="25ae80dd-c933-80c0-95a3-cf0bb34e6e8f" class="bulleted-list"><li style="list-style-type:disc">Aggregates:<ul id="25ae80dd-c933-80a6-94e7-ff147769c63c" class="bulleted-list"><li style="list-style-type:circle">Customer Sagnik: <strong>To Receive: 2400</strong> <em>(or Selling Price)</em></li></ul><ul id="25ae80dd-c933-802d-800b-c259108575a3" class="bulleted-list"><li style="list-style-type:circle">Vendor Sourav: <strong>To Pay: 2400</strong> <em>(optional; some post vendor payable only on actual payout)</em></li></ul></li></ul><h3 id="25ae80dd-c933-8067-9cc3-c58793bcff2b" class=""><strong>Payment made (Day 2)</strong></h3><ul id="25ae80dd-c933-80d6-8d3c-e95a5ea75cb1" class="bulleted-list"><li style="list-style-type:disc">Sagnik <strong>pays 2500</strong> to vendor (via you/direct; model as <strong>Paid to vendor</strong>):<ul id="25ae80dd-c933-8017-a64c-cbaff420434d" class="bulleted-list"><li style="list-style-type:circle"><strong>Payment Out (to vendor)</strong> = 2500</li></ul><ul id="25ae80dd-c933-80d7-9578-c2772f942ad3" class="bulleted-list"><li style="list-style-type:circle">Overpay vs cost = <strong>100</strong> → record <strong>Vendor Advance = 100</strong> (vendor owes you).</li></ul></li></ul><ul id="25ae80dd-c933-802d-9024-d808d7ea3abb" class="bulleted-list"><li style="list-style-type:disc">If customer also paid <strong>2500</strong> to you:<ul id="25ae80dd-c933-80d1-8d3e-c3e26ca060d8" class="bulleted-list"><li style="list-style-type:circle"><strong>Payment In (from customer)</strong> = 2500</li></ul><ul id="25ae80dd-c933-8092-89f4-e6ea14561572" class="bulleted-list"><li style="list-style-type:circle">If your To Receive was 2400, surplus <strong>100</strong> = <strong>Customer Advance</strong> (you owe customer).</li></ul><ul id="25ae80dd-c933-800e-ad42-f7eaed67fedc" class="bulleted-list"><li style="list-style-type:circle"><strong>Recommendation (Price‑tagged):</strong> set <strong>Selling Price = 2500</strong> on Day 1 so margin is explicit:<ul id="25ae80dd-c933-80fe-8f93-c337bbaeae99" class="bulleted-list"><li style="list-style-type:square">To Receive = 2500, Expense = 2400, <strong>Margin = 100</strong>.</li></ul></li></ul></li></ul><blockquote id="25ae80dd-c933-808f-a951-fc99fed4f43f" class="">Decision point:</blockquote><blockquote id="25ae80dd-c933-8090-9f9a-f2265eb8bd54" class="">A. Cost‑plus</blockquote><blockquote id="25ae80dd-c933-80dd-a7ab-e3a28e449f8e" class="">B. Price‑tagged (recommended)</blockquote><h3 id="25ae80dd-c933-806b-94bd-cc6a93a9893e" class=""><strong>Cancellation &amp; refund (Day 3)</strong></h3><ul id="25ae80dd-c933-80d6-a6df-e92edefa7d74" class="bulleted-list"><li style="list-style-type:disc">Vendor Refund = <strong>2370</strong>:<ul id="25ae80dd-c933-8026-b2e2-ef18229c7415" class="bulleted-list"><li style="list-style-type:circle"><strong>Inbound Refund</strong> (vendor → you) = 2370 (increase vendor receivable until settled).</li></ul><ul id="25ae80dd-c933-80d3-af6e-ceda7dac0c33" class="bulleted-list"><li style="list-style-type:circle"><strong>Customer Refund Due</strong> = <strong>2370</strong> (set <strong>To Pay to customer</strong> until paid).</li></ul></li></ul><h3 id="25ae80dd-c933-8086-8582-c31352c7ea7c" class=""><strong>Refund settled (Day 4)</strong></h3><ul id="25ae80dd-c933-80dc-aee6-d1f504c3c601" class="bulleted-list"><li style="list-style-type:disc">Vendor pays you <strong>2370</strong> → clear <strong>vendor receivable</strong>.</li></ul><ul id="25ae80dd-c933-80c8-bfeb-fcc9ae7b7bc4" class="bulleted-list"><li style="list-style-type:disc">You pay customer <strong>2370</strong> → clear <strong>customer payable</strong>.</li></ul><p id="25ae80dd-c933-8016-8fb4-f8dd316a55fb" class=""><strong>AC (ledger)</strong></p><ul id="25ae80dd-c933-809b-8fd1-d438bba890a1" class="bulleted-list"><li style="list-style-type:disc">Support <strong>Selling Price</strong> independent of <strong>Expense</strong>.</li></ul><ul id="25ae80dd-c933-807c-9b4a-faf400f6b509" class="bulleted-list"><li style="list-style-type:disc">Over/under differences appear as <strong>customer/vendor advances</strong> until resolved.</li></ul><ul id="25ae80dd-c933-80f7-9665-fabd02f49ce1" class="bulleted-list"><li style="list-style-type:disc">Each movement updates <strong>Customer/Vendor</strong> aggregates instantly.</li></ul><hr id="25ae80dd-c933-80b8-9ecc-f7d521e010f0"/><h2 id="25ae80dd-c933-8084-a7b2-e09f6635e5b2" class=""><strong>4B) Additional Story Replays (Added)</strong></h2><p id="25ae80dd-c933-80c7-b126-cdb901b77e66" class=""><strong>A. Ticket + Advance</strong></p><ul id="25ae80dd-c933-8049-a779-f15ab5050411" class="bulleted-list"><li style="list-style-type:disc">Selling = 3200; Expense = 3000; <strong>Advance Payment In = 1000</strong> → To Receive now 2200.</li></ul><p id="25ae80dd-c933-8000-8ccb-ddff4b9a0467" class=""><strong>B. Overpayment by Customer</strong></p><ul id="25ae80dd-c933-80e3-87c2-dbea712ac91c" class="bulleted-list"><li style="list-style-type:disc">Selling = 5200; <strong>Payment In = 5300</strong> → <strong>Customer Advance = 100</strong>.</li></ul><p id="25ae80dd-c933-8091-8811-deae1c2c69c4" class=""><strong>C. Hotel Partial Refund</strong></p><ul id="25ae80dd-c933-80c0-ab55-c7b9be8f31a6" class="bulleted-list"><li style="list-style-type:disc">Tariff 5000; Selling 5500; cancel 1 night → <strong>Inbound Refund = 2500</strong>; <strong>Outbound Refund = 2500</strong>.</li></ul><p id="25ae80dd-c933-8092-8d1e-d2bac38eb2ce" class=""><strong>D. Combined Package (Ticket + Hotel)</strong></p><ul id="25ae80dd-c933-80b6-827f-c34fbe3f4c06" class="bulleted-list"><li style="list-style-type:disc">Expense = 2400 + 5000 = 7400; Selling = <strong>8000</strong>; Margin = 600.</li></ul><ul id="25ae80dd-c933-8089-b8dd-df4934c8e12e" class="bulleted-list"><li style="list-style-type:disc">Ticket cancelled later with <strong>2370</strong> refund → apply refunds; recompute balances; customer settles remainder.</li></ul><p id="25ae80dd-c933-8007-84aa-e0f8044ba16c" class=""><strong>E. Credit‑Shell (Airline)</strong> <em>(optional)</em></p><ul id="25ae80dd-c933-80ce-9d6a-f8a1fea8b306" class="bulleted-list"><li style="list-style-type:disc">Vendor issues <strong>credit 2000</strong> instead of cash → record <strong>Vendor Credit = 2000</strong> usable in future Expense postings.</li></ul><hr id="25ae80dd-c933-80d4-8208-ca6498714efe"/><h2 id="25ae80dd-c933-80f1-b117-fbc36511ecf9" class=""><strong>5) Data Model (MVP)</strong></h2><p id="25ae80dd-c933-8088-b501-f30c9a78ef26" class=""><strong>Customers</strong></p><ul id="25ae80dd-c933-8044-b139-c34a478977a7" class="bulleted-list"><li style="list-style-type:disc">id, name*(min)*, phone, email, address, gstin, status {Partial, Complete}, created_at, updated_at, remarks, tags[]</li></ul><p id="25ae80dd-c933-80b9-ad4d-e14a95b90b64" class=""><strong>Vendors</strong></p><ul id="25ae80dd-c933-8017-8237-c693d6d3ee92" class="bulleted-list"><li style="list-style-type:disc">id, name, type(agent/OTA/airline/rail/hotel), gstin, settlement_terms, contacts, remarks, created_at, updated_at</li></ul><p id="25ae80dd-c933-808c-a660-c63fdc2a93b8" class=""><strong>Bookings</strong> <em>(generic wrapper)</em></p><ul id="25ae80dd-c933-80cf-959d-cb147a56a68b" class="bulleted-list"><li style="list-style-type:disc">id, customer_id(FK), vendor_id(FK, optional), service_type {ticket, hotel}, status, created_at, updated_at, remarks, order_id(optional for package), source_file_url, extraction_json, extraction_confidence</li></ul><p id="25ae80dd-c933-8075-a0d7-c7d29f067333" class=""><strong>TicketDetails</strong> <em>(1:1 for ticket bookings)</em></p><ul id="25ae80dd-c933-802a-9a33-fe558795ad12" class="bulleted-list"><li style="list-style-type:disc">booking_id(FK), pnr, ticket_no, channel(air/rail/bus), journey_from, journey_to, journey_date, base_fare, taxes, ticket_price, selling_price</li></ul><p id="25ae80dd-c933-800d-89cf-c3cb4400096f" class=""><strong>HotelDetails</strong> <em>(1:1 for hotel bookings)</em></p><ul id="25ae80dd-c933-8048-bc58-c336f6eebf71" class="bulleted-list"><li style="list-style-type:disc">booking_id(FK), hotel_name, city, check_in, check_out, nights, room_type, rate_per_night, total_tariff, selling_price, policy_notes</li></ul><p id="25ae80dd-c933-806c-b119-e27a046ed6db" class=""><strong>BookingTransactions</strong> <em>(common ledger)</em></p><ul id="25ae80dd-c933-8012-9df5-d0502e9ab9b2" class="bulleted-list"><li style="list-style-type:disc">id, booking_id(FK), customer_id, vendor_id, txn_date, type {ToReceive, ToPay, Expense, RefundInbound, RefundOutbound, PaymentIn, PaymentOut, VendorCredit}, currency, fx_rate, amount, method {cash, upi, bank, card, other}, reference_no, remarks, created_at</li></ul><p id="25ae80dd-c933-805d-91f4-e720f78e826e" class=""><strong>Balances</strong> <em>(computed/materialized)</em></p><ul id="25ae80dd-c933-80a1-8ed5-f17b4b459971" class="bulleted-list"><li style="list-style-type:disc">per <strong>customer</strong>: to_receive, to_pay, advance_balance</li></ul><ul id="25ae80dd-c933-8051-a2ed-e0fdb835e836" class="bulleted-list"><li style="list-style-type:disc">per <strong>vendor</strong>: to_receive, to_pay, advance_balance, vendor_credit</li></ul><p id="25ae80dd-c933-8014-8721-db0a732c3ed5" class=""><strong>AuditLog</strong></p><ul id="25ae80dd-c933-8084-8897-dc05b2ca6853" class="bulleted-list"><li style="list-style-type:disc">id, entity_type, entity_id, action, changed_by, changed_json, created_at</li></ul><hr id="25ae80dd-c933-8025-b3c2-ebcd55930cb6"/><h2 id="25ae80dd-c933-8001-a77c-c0d17194586c" class=""><strong>6) UI/UX Requirements</strong></h2><p id="25ae80dd-c933-8050-a437-df148d4862e7" class=""><strong>Booking Create/Edit</strong></p><ul id="25ae80dd-c933-804c-9be5-d343f57d3fa3" class="bulleted-list"><li style="list-style-type:disc">Top: <strong>Upload (AI)</strong> or <strong>Manual</strong> toggle; show parsed fields with edit; fallback on fail.</li></ul><ul id="25ae80dd-c933-8093-89ba-f684952a0a44" class="bulleted-list"><li style="list-style-type:disc">Customer selector with <strong>“+ Add Inline”</strong> (Name only modal).</li></ul><ul id="25ae80dd-c933-8005-9754-cd4c653b51e0" class="bulleted-list"><li style="list-style-type:disc"><strong>Selling Price</strong> visible &amp; editable.</li></ul><ul id="25ae80dd-c933-8067-84ff-d0a03be05240" class="bulleted-list"><li style="list-style-type:disc"><strong>Advanced Paid</strong> field (defaults 0).</li></ul><ul id="25ae80dd-c933-8093-8242-c693ad669b8f" class="bulleted-list"><li style="list-style-type:disc"><strong>Remarks</strong> (multi‑line).</li></ul><ul id="25ae80dd-c933-80bf-9844-e3aae6e9a1c6" class="bulleted-list"><li style="list-style-type:disc"><strong>Duplicate warning</strong> if potential duplicate detected.</li></ul><p id="25ae80dd-c933-80cf-bfdf-d909efe72313" class=""><strong>Booking View</strong></p><ul id="25ae80dd-c933-80dd-a868-f85750b50caf" class="bulleted-list"><li style="list-style-type:disc">Summary: key service details (route/dates/PNR OR hotel/check‑in/out), ticket price/tariff, selling price, status.</li></ul><ul id="25ae80dd-c933-8087-97a6-f4621961be44" class="bulleted-list"><li style="list-style-type:disc">Financial snapshot: <strong>To Receive / To Pay / Expense / Refunds / Net</strong>.</li></ul><ul id="25ae80dd-c933-804b-996e-ccdf5408a6ef" class="bulleted-list"><li style="list-style-type:disc">Actions: <strong>Repeat</strong>, <strong>Return (tickets)</strong>, <strong>Record Payment</strong>, <strong>Add Refund (Inbound/Outbound)</strong>.</li></ul><p id="25ae80dd-c933-80e9-831c-e43ba0155780" class=""><strong>Customers</strong></p><ul id="25ae80dd-c933-802f-ae6a-ec89a5580e41" class="bulleted-list"><li style="list-style-type:disc">List: status chip (Partial/Complete), balances, quick actions.</li></ul><ul id="25ae80dd-c933-80be-8895-f8beae13a386" class="bulleted-list"><li style="list-style-type:disc">Detail: profile, <strong>timeline of tickets + hotels</strong>, statements, <strong>Repeat/Return</strong>.</li></ul><p id="25ae80dd-c933-807e-9b32-cf2b0dd06a99" class=""><strong>Transactions</strong></p><ul id="25ae80dd-c933-80da-ab74-eff616ed5ca8" class="bulleted-list"><li style="list-style-type:disc">Flat entry form: type, amount, counterparty, method, reference, remarks.</li></ul><p id="25ae80dd-c933-808b-a486-ee9546c6c456" class=""><strong>Reports</strong></p><ul id="25ae80dd-c933-8095-b031-fb1d98393d60" class="bulleted-list"><li style="list-style-type:disc">Filters, export CSV, drill‑down to transactions.</li></ul><p id="25ae80dd-c933-804a-83bb-e34b129adecd" class=""><strong> Empty states</strong></p><ul id="25ae80dd-c933-8044-8a5b-c8945d2a15fa" class="bulleted-list"><li style="list-style-type:disc">Bookings: helpful copy + CTA to create/ upload.</li></ul><ul id="25ae80dd-c933-8012-af09-e0ce967a6103" class="bulleted-list"><li style="list-style-type:disc">Statements: explain zero movements.</li></ul><hr id="25ae80dd-c933-803c-89bc-f9b8b8dd693e"/><h2 id="25ae80dd-c933-801c-808e-ded86a07adce" class=""><strong>7) Business Rules</strong></h2><ol type="1" id="25ae80dd-c933-80dd-b443-ea87775b1acc" class="numbered-list" start="1"><li><strong>No hard mandatory fields</strong> in Booking; save as <strong>Draft</strong> allowed.</li></ol><ol type="1" id="25ae80dd-c933-8072-873d-d78fce9b05a0" class="numbered-list" start="2"><li><strong>Inline Customer Add</strong> creates minimal record (name only).</li></ol><ol type="1" id="25ae80dd-c933-805f-82a0-d17ac1c00363" class="numbered-list" start="3"><li><strong>Selling Price</strong> is explicit and separate from <strong>Expense</strong> (margin visible).</li></ol><ol type="1" id="25ae80dd-c933-801c-a4fc-c4c36bfa3f80" class="numbered-list" start="4"><li><strong>Advanced Paid</strong> at create generates transactions immediately.</li></ol><ol type="1" id="25ae80dd-c933-80fb-af2a-e9101c11ab2b" class="numbered-list" start="5"><li><strong>Refunds</strong> must specify <strong>direction</strong> (Inbound/Outbound) and link to booking.</li></ol><ol type="1" id="25ae80dd-c933-808f-b316-ca69f41f156c" class="numbered-list" start="6"><li><strong>Repeat</strong> copies fields (excluding IDs, dates, money), <strong>Return</strong> swaps From/To (tickets only).</li></ol><ol type="1" id="25ae80dd-c933-80d0-ace8-c31cdb764e23" class="numbered-list" start="7"><li><strong>Remarks</strong> required across modules.</li></ol><ol type="1" id="25ae80dd-c933-80df-b6b5-fcfef2b99e55" class="numbered-list" start="8"><li><strong>Audit‑log</strong> every edit.</li></ol><ol type="1" id="25ae80dd-c933-8010-8c32-ee350ec64632" class="numbered-list" start="9"><li><strong>Duplicate detection</strong> warns but does not block save (Admin can enforce later).</li></ol><ol type="1" id="25ae80dd-c933-80e2-99ba-ca77fa572789" class="numbered-list" start="10"><li><strong>State transitions</strong> follow allowed paths only (see §3.1).</li></ol><hr id="25ae80dd-c933-8035-b9b2-ebbc1c5c01e9"/><h2 id="25ae80dd-c933-8008-9425-f81fec6b9c15" class=""><strong>8) Non‑Functional</strong></h2><ul id="25ae80dd-c933-80dd-b1ef-da8014147c5c" class="bulleted-list"><li style="list-style-type:disc"><strong>Security &amp; Privacy:</strong> Role‑based access (Admin, Operator, Accountant, Viewer). PII encryption at rest; access logs.</li></ul><ul id="25ae80dd-c933-80fb-bed5-e127b65d559b" class="bulleted-list"><li style="list-style-type:disc"><strong>Auditability:</strong> Immutable audit log; who/when/what snapshot.</li></ul><ul id="25ae80dd-c933-8094-861d-d4f1f6ad6ae1" class="bulleted-list"><li style="list-style-type:disc"><strong>Performance:</strong> &lt;1s list loads for 10k rows with server‑side paging &amp; indexed queries.</li></ul><ul id="25ae80dd-c933-80c2-841b-efad673960cd" class="bulleted-list"><li style="list-style-type:disc"><strong>Reliability:</strong> Soft‑delete with recovery; daily backups; point‑in‑time restore.</li></ul><ul id="25ae80dd-c933-8039-b9bc-e92ac0c9ce1c" class="bulleted-list"><li style="list-style-type:disc"><strong>Observability:</strong> Error tracking, request tracing, ledger posting metrics, job queues health.</li></ul><ul id="25ae80dd-c933-80cd-b2f6-ff35000aa5bf" class="bulleted-list"><li style="list-style-type:disc"><strong>Idempotency:</strong> For uploads, ledger posts, and notifications (prevent duplicates).</li></ul><ul id="25ae80dd-c933-806b-97a0-ec9dfb92391b" class="bulleted-list"><li style="list-style-type:disc"><strong>Internationalization (optional):</strong> Currency &amp; date localization.</li></ul><ul id="25ae80dd-c933-803a-a2c9-dcbb8e0a52dd" class="bulleted-list"><li style="list-style-type:disc"><strong>Export:</strong> CSV for statements &amp; booking registers.</li></ul><hr id="25ae80dd-c933-8008-866e-f676ba0341f5"/><h2 id="25ae80dd-c933-8056-94b4-e304a853b22e" class=""><strong>9) Open Decisions (callouts)</strong></h2><ul id="25ae80dd-c933-8004-897a-d1e5f9631ad3" class="bulleted-list"><li style="list-style-type:disc">Confirm operating model: <strong>Cost‑plus</strong> vs <strong>Price‑tagged (recommended)</strong>.</li></ul><ul id="25ae80dd-c933-80db-ab0e-f33fcb42333f" class="bulleted-list"><li style="list-style-type:disc">Define <strong>refund policy</strong> per service (airline penalties, hotel night penalties, no‑show).</li></ul><ul id="25ae80dd-c933-80c6-8d7d-f5c493ed6dd0" class="bulleted-list"><li style="list-style-type:disc">Decide if <strong>vendor payable</strong> is recorded at booking or only on payout.</li></ul><ul id="25ae80dd-c933-8043-acb8-d938a5b2dff2" class="bulleted-list"><li style="list-style-type:disc">Support <strong>credit‑shells</strong> (vendor credits) in MVP?</li></ul><ul id="25ae80dd-c933-8090-ac3f-c2b254474275" class="bulleted-list"><li style="list-style-type:disc">Multi‑room hotel bookings under one booking or separate?</li></ul><ul id="25ae80dd-c933-80b0-b2b2-cfe409b90f01" class="bulleted-list"><li style="list-style-type:disc">OTA/GDS integrations now or later (start as manual/AI).</li></ul><hr id="25ae80dd-c933-80e1-b91b-e87bb2b6ec51"/><h2 id="25ae80dd-c933-80ee-b2f1-cf70ec50c902" class=""><strong>10) Sample Jira Stories (templates)</strong></h2><p id="25ae80dd-c933-8061-b529-cb4786a22699" class=""><strong>Story A: Create Booking with AI or Manual</strong></p><ul id="25ae80dd-c933-8016-b391-df60e8d397b9" class="bulleted-list"><li style="list-style-type:disc"><strong>Given</strong> operator chooses AI and uploads a ticket/hotel voucher, <strong>when</strong> extraction succeeds, <strong>then</strong> show editable form and allow save as <strong>Draft</strong> with zero mandatory fields.</li></ul><p id="25ae80dd-c933-806a-a1b2-f4677734ee87" class=""><strong>Story B: Inline Customer Add</strong></p><ul id="25ae80dd-c933-8099-8e17-ed3961c94721" class="bulleted-list"><li style="list-style-type:disc"><strong>Given</strong> operator clicks “Add Inline Customer”, <strong>when</strong> only Name is provided, <strong>then</strong> create a minimal customer (status=Partial) and attach to booking.</li></ul><p id="25ae80dd-c933-808a-bc61-dec3ef3dbbd7" class=""><strong>Story C: Ledger on Save</strong></p><ul id="25ae80dd-c933-809e-b2a8-f97d48c05528" class="bulleted-list"><li style="list-style-type:disc"><strong>Given</strong> Advanced Paid is entered, <strong>when</strong> booking is saved, <strong>then</strong> create corresponding <strong>Payment In</strong> and update Customer balances.</li></ul><p id="25ae80dd-c933-8011-a402-d83f3bc203a3" class=""><strong>Story D: Refund (Partial) — Hotel</strong></p><ul id="25ae80dd-c933-80ee-b918-d239bfac8f48" class="bulleted-list"><li style="list-style-type:disc"><strong>Given</strong> hotel booking has 2 nights and 1 night cancelled, <strong>when</strong> operator records refund amount, <strong>then</strong> post <strong>Inbound Refund</strong> and <strong>Outbound Refund</strong> and adjust balances.</li></ul><p id="25ae80dd-c933-8069-9726-f4ca4aa75850" class=""><strong>Story E: Duplicate Detection</strong></p><ul id="25ae80dd-c933-8015-a37d-e784c2f5fc59" class="bulleted-list"><li style="list-style-type:disc"><strong>Given</strong> a new ticket is saved with an existing PNR/date/customer, <strong>then</strong> surface a duplicate warning and allow override with Admin permission.</li></ul><hr id="25ae80dd-c933-806b-8019-fe9d18a3d431"/></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

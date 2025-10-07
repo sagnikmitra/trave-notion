@@ -1,0 +1,63 @@
+﻿Name,Acceptance Criteria (Given/When/Then),Description (Business Story),Module,Scenario ID,Status,Story
+Authentication,"- Login via Google works for both new and existing users.
+- First login creates a user record (with email, name, default role).
+- Access token with expiry + refresh token generated.
+- Invalid/expired tokens are rejected.
+- Login activity is logged in Audit Logs.","Users should log in using their Google accounts, not custom passwords.
+On first login, system should auto-create a user profile.
+Tokens must handle expiry and refresh securely.",Authentication,AUTH-001,To Do,Google Authentication
+Users,"- Each user has a stored role.
+- Role-based access enforced across API & UI.
+- Unauthorized attempts return 'Access Denied'.
+- Super Admin can reassign roles.
+- All role updates logged.","Admins should assign roles: Owner, Admin, Ops, Finance, Agent, Viewer.
+Roles decide what modules, buttons, and data each user can see.",Users,USER-001,To Do,Manage Users & Roles
+Audit Logs,"- Logs auto-created on every CRUD action.
+- Immutable (no delete/update allowed).
+- Searchable by entity, user, date.
+- Exportable to CSV for compliance.","The system must log every create, update, delete action.
+Each log should capture: user, entity, action, timestamp, before & after values.",Audit Logs,AUD-001,To Do,Capture All Activity
+Customer,"- Mandatory: Name + (Phone or Email).
+- Aadhaar = 12 digits; GSTIN = 15 chars.
+- Creation date auto-set.
+- Customers searchable by Name, Phone, Email, GSTIN.
+- Total bookings auto-updated from linked bookings.
+- Linked account/UPI visible.
+- All edits logged.","Store customer identity, documents (passport, Aadhaar, Visa, GSTIN), and booking history.
+Allow search and updates with validation.",Customer,CUS-001,To Do,Create & Manage Customers
+Vendor,"- Mandatory: Name, Service Type, Phone/Email.
+- Optional: POC name.
+- GSTIN = 15 chars, validated.
+- Vendor total expense auto-calculated from payments.
+- Vendors searchable by Name, Service Type.
+- Linked account/UPI visible.
+- Audit logs capture updates.","Store vendor details (airline, hotel, bus operator, etc.).
+Track service type, POC, GSTIN, expenses.",Vendor,VEN-001,To Do,Create & Manage Vendors
+Bookings,"- Booking linked to one customer.
+- At least 1 PAX required.
+- Amounts: Due = Total − Paid.
+- Status: Draft → Confirmed → Ticketed → In Progress → Completed/Cancelled.
+- Each status change logged.","Allow agents to create a booking for a customer with package name, date, PAX, itinerary, payments.",Bookings,BKG-001,To Do,Create Booking
+Bookings,"- Multiple itineraries per booking supported.
+- Mode-specific fields required (e.g., flight no., train no., hotel room).
+- Start/end dates auto-validated.
+- PAX linked to itineraries.","Each booking can have multiple itineraries.
+Flights may include multi-leg/connecting segments.
+Hotels: check-in/out + room type.",Bookings,BKG-002,To Do,Manage Itineraries (Flights/Trains/Buses/Hotels)
+Bookings,"- Allowed types: PDF/JPG/PNG ≤ 10 MB.
+- Metadata stored (type, uploader, booking ID).
+- Linked document visible in booking detail page.","Upload tickets, invoices, vouchers.",Bookings,BKG-003,To Do,Upload Booking Documents
+Receivables,"- Mandatory fields: Booking, Customer, Amount, Mode, Date.
+- Paid amount increases for booking.
+- Receipt number unique.
+- All payments auditable.",Capture incoming payments linked to bookings.,Receivables,RCV-001,To Do,Record Customer Payments
+Expenses,"- Vendor linked.
+- Mode + Amount mandatory.
+- Vendor total expense auto-updates.
+- Booking totals remain unaffected (pure expense).",Finance records outflows to vendors.,Expenses,EXP-001,To Do,Record Vendor Payments
+Inbound Refunds,"- Refund linked to original booking/vendor.
+- Refund amount cannot exceed vendor payment.
+- Refund logged with date + mode.","When a vendor refunds the agency, system must track it.",Inbound Refunds,IRF-001,To Do,Refunds from Vendors
+Outbound Refunds,"- Refund linked to original booking/payment.
+- Refund amount cannot exceed customer payment.
+- Audit log tracks refund reason + date.",Agency passes refund back to customer.,Outbound Refunds,ORF-001,To Do,Refunds to Customers

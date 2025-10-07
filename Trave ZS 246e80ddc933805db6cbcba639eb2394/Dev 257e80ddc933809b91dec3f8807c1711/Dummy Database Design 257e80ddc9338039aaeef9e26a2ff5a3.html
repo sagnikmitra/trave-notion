@@ -1,0 +1,707 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Dummy Database Design</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 111, 200, 0.09);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(232, 242, 250, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 99, 174, 0.172); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="257e80dd-c933-8039-aaee-f9e26a2ff5a3" class="page sans"><header><div class="page-header-icon undefined"><span class="icon">💽</span></div><h1 class="page-title">Dummy Database Design</h1><p class="page-description"></p></header><div class="page-body"><blockquote id="257e80dd-c933-8040-8257-c1bcae831a2c" class="">Conventions</blockquote><blockquote id="257e80dd-c933-8010-bf25-de5fa5356fef" class="">•<p id="257e80dd-c933-80bb-b58a-cb7fe010eff9" class=""><strong>PK</strong></p><p id="257e80dd-c933-8012-8523-ffdc3c9024d5" class=""><strong>FK → table.column</strong></p><p id="257e80dd-c933-809c-9e54-fd9cef4f96c1" class=""><strong>Sensitive</strong></p></blockquote><blockquote id="257e80dd-c933-80af-914d-d0ac478649fa" class="">• Timestamps in your DB engine’s default (e.g., TIMESTAMP).</blockquote><blockquote id="257e80dd-c933-80ee-89ee-e368e1c1bcf9" class="">• All tables include org_id for multi‑tenant isolation.</blockquote><blockquote id="257e80dd-c933-8022-880e-cd9bfc863b51" class="">• Fields marked<p id="257e80dd-c933-80aa-bbe9-e14d6c00b1da" class=""><em>Optional</em></p></blockquote><hr id="257e80dd-c933-80d5-92e7-fd6f834f4454"/><h2 id="257e80dd-c933-80c6-b0be-d07b16edae22" class=""><strong>🔐 Authentication &amp; Users</strong></h2><h3 id="257e80dd-c933-80aa-b368-c23634754dba" class=""><strong>Organizations</strong></h3><table id="257e80dd-c933-80c3-84bc-e5e6d6b174a6" class="simple-table"><thead class="simple-table-header"><tr id="257e80dd-c933-8047-9d24-fb937065fafc"><th id="Ecvk" class="simple-table-header-color simple-table-header"><strong>Column</strong></th><th id="UJjX" class="simple-table-header-color simple-table-header"><strong>Alias Name</strong></th><th id="dXwf" class="simple-table-header-color simple-table-header"><strong>Type</strong></th><th id="sySp" class="simple-table-header-color simple-table-header"><strong>Description</strong></th><th id="w?{I" class="simple-table-header-color simple-table-header"><strong>Linked To</strong></th></tr></thead><tbody><tr id="257e80dd-c933-80db-8f71-d6691275382a"><td id="Ecvk" class="">id</td><td id="UJjX" class="">Org ID</td><td id="dXwf" class="">CHAR(36)</td><td id="sySp" class="">Unique organization ID</td><td id="w?{I" class="">PK</td></tr><tr id="257e80dd-c933-809e-a84b-d155716f82dd"><td id="Ecvk" class="">name</td><td id="UJjX" class="">Organization Name</td><td id="dXwf" class="">VARCHAR(255)</td><td id="sySp" class="">Legal/Display name</td><td id="w?{I" class=""></td></tr><tr id="257e80dd-c933-80ca-81cb-d4ea816139b0"><td id="Ecvk" class="">created_at</td><td id="UJjX" class="">Created At</td><td id="dXwf" class="">TIMESTAMP</td><td id="sySp" class="">When the org was created</td><td id="w?{I" class=""></td></tr></tbody></table><hr id="257e80dd-c933-8063-b1ed-e873d67e7ec4"/><h3 id="257e80dd-c933-804c-93ec-de4c7737b613" class=""><strong>Users</strong></h3><table id="257e80dd-c933-807f-9053-d79054bb013c" class="simple-table"><thead class="simple-table-header"><tr id="257e80dd-c933-803a-aa20-fc349533ebe8"><th id="K]sq" class="simple-table-header-color simple-table-header"><strong>Column</strong></th><th id="Z_A_" class="simple-table-header-color simple-table-header"><strong>Alias Name</strong></th><th id="h@_f" class="simple-table-header-color simple-table-header"><strong>Type</strong></th><th id="zglb" class="simple-table-header-color simple-table-header"><strong>Description</strong></th><th id="LX[;" class="simple-table-header-color simple-table-header"><strong>Linked To</strong></th></tr></thead><tbody><tr id="257e80dd-c933-80e9-b6aa-edfef715a2fe"><td id="K]sq" class="">id</td><td id="Z_A_" class="">User ID</td><td id="h@_f" class="">CHAR(36)</td><td id="zglb" class="">Unique user ID</td><td id="LX[;" class="">PK</td></tr><tr id="257e80dd-c933-808b-918a-ccec57edeab0"><td id="K]sq" class="">org_id</td><td id="Z_A_" class="">Org ID</td><td id="h@_f" class="">CHAR(36)</td><td id="zglb" class="">Tenant boundary</td><td id="LX[;" class="">FK → organizations.id</td></tr><tr id="257e80dd-c933-8036-8484-e0dd98367fec"><td id="K]sq" class="">email</td><td id="Z_A_" class="">Email</td><td id="h@_f" class="">VARCHAR(255)</td><td id="zglb" class="">Login email (lowercased)</td><td id="LX[;" class="">Unique per (org_id, email)</td></tr><tr id="257e80dd-c933-80f0-855e-f69103ae14ff"><td id="K]sq" class="">name</td><td id="Z_A_" class="">Full Name</td><td id="h@_f" class="">VARCHAR(255)</td><td id="zglb" class="">User’s display name</td><td id="LX[;" class=""></td></tr><tr id="257e80dd-c933-8028-8813-cab54ca23859"><td id="K]sq" class="">role</td><td id="Z_A_" class="">Role</td><td id="h@_f" class="">ENUM</td><td id="zglb" class="">Owner/Admin/Ops/Finance/Agent/Viewer</td><td id="LX[;" class=""></td></tr><tr id="257e80dd-c933-801e-9462-c76c973d651a"><td id="K]sq" class="">is_active</td><td id="Z_A_" class="">Active?</td><td id="h@_f" class="">BOOLEAN</td><td id="zglb" class="">Blocks login if false</td><td id="LX[;" class=""></td></tr><tr id="257e80dd-c933-8055-9269-cee177689ec4"><td id="K]sq" class="">timezone</td><td id="Z_A_" class="">Timezone</td><td id="h@_f" class="">VARCHAR(64)</td><td id="zglb" class="">Defaults to Asia/Kolkata</td><td id="LX[;" class=""></td></tr><tr id="257e80dd-c933-802a-9954-fc0a3d1ce7f5"><td id="K]sq" class="">created_at</td><td id="Z_A_" class="">Created At</td><td id="h@_f" class="">TIMESTAMP</td><td id="zglb" class="">Created timestamp</td><td id="LX[;" class=""></td></tr><tr id="257e80dd-c933-8043-b4ea-dcecdbcbf0c0"><td id="K]sq" class="">updated_at</td><td id="Z_A_" class="">Updated At</td><td id="h@_f" class="">TIMESTAMP</td><td id="zglb" class="">Last updated</td><td id="LX[;" class=""></td></tr></tbody></table><hr id="257e80dd-c933-806e-80a4-f64bea42ebb1"/><h3 id="257e80dd-c933-8042-9999-ca0ea92764ff" class=""><strong>Auth Identities</strong></h3><table id="257e80dd-c933-800a-ba41-fc35843d29d6" class="simple-table"><thead class="simple-table-header"><tr id="257e80dd-c933-80c7-9b91-e2974260987b"><th id="mrPF" class="simple-table-header-color simple-table-header"><strong>Column</strong></th><th id="gXZA" class="simple-table-header-color simple-table-header"><strong>Alias Name</strong></th><th id="Cc\]" class="simple-table-header-color simple-table-header"><strong>Type</strong></th><th id="={Z@" class="simple-table-header-color simple-table-header"><strong>Description</strong></th><th id="B?gX" class="simple-table-header-color simple-table-header"><strong>Linked To</strong></th></tr></thead><tbody><tr id="257e80dd-c933-805f-b42b-dba227382a6d"><td id="mrPF" class="">id</td><td id="gXZA" class="">Auth ID</td><td id="Cc\]" class="">CHAR(36)</td><td id="={Z@" class="">Identity row ID</td><td id="B?gX" class="">PK</td></tr><tr id="257e80dd-c933-8040-b255-d62d682cf775"><td id="mrPF" class="">org_id</td><td id="gXZA" class="">Org ID</td><td id="Cc\]" class="">CHAR(36)</td><td id="={Z@" class="">Tenant boundary</td><td id="B?gX" class="">FK → organizations.id</td></tr><tr id="257e80dd-c933-80c9-a3ce-ffec9482e491"><td id="mrPF" class="">user_id</td><td id="gXZA" class="">User ID</td><td id="Cc\]" class="">CHAR(36)</td><td id="={Z@" class="">Owner user</td><td id="B?gX" class="">FK → users.id</td></tr><tr id="257e80dd-c933-8005-8e42-ea11eef8b4c9"><td id="mrPF" class="">provider</td><td id="gXZA" class="">Provider</td><td id="Cc\]" class="">VARCHAR(50)</td><td id="={Z@" class="">e.g., google</td><td id="B?gX" class=""></td></tr><tr id="257e80dd-c933-80c8-9f27-eecea8c0aabd"><td id="mrPF" class="">provider_sub</td><td id="gXZA" class="">Provider UID</td><td id="Cc\]" class="">VARCHAR(255)</td><td id="={Z@" class="">Provider subject identifier</td><td id="B?gX" class="">Unique (provider, provider_sub)</td></tr><tr id="257e80dd-c933-80cc-b406-d32997554673"><td id="mrPF" class="">created_at</td><td id="gXZA" class="">Created At</td><td id="Cc\]" class="">TIMESTAMP</td><td id="={Z@" class="">When identity was added</td><td id="B?gX" class=""></td></tr></tbody></table><hr id="257e80dd-c933-80de-b231-df4e662ab040"/><h3 id="257e80dd-c933-80ae-b21d-da96f52d62c1" class=""><strong>Auth Tokens</strong></h3><table id="257e80dd-c933-806c-a53e-f70aa92c9466" class="simple-table"><thead class="simple-table-header"><tr id="257e80dd-c933-80f3-bf7c-f8d0d58d2f03"><th id="f@|a" class="simple-table-header-color simple-table-header"><strong>Column</strong></th><th id="ENs&gt;" class="simple-table-header-color simple-table-header"><strong>Alias Name</strong></th><th id="n;Aj" class="simple-table-header-color simple-table-header"><strong>Type</strong></th><th id="GJrk" class="simple-table-header-color simple-table-header"><strong>Description</strong></th><th id="fEl|" class="simple-table-header-color simple-table-header"><strong>Linked To</strong></th></tr></thead><tbody><tr id="257e80dd-c933-802b-a7f9-e0c728e67590"><td id="f@|a" class="">id</td><td id="ENs&gt;" class="">Token ID</td><td id="n;Aj" class="">CHAR(36)</td><td id="GJrk" class="">Token row</td><td id="fEl|" class="">PK</td></tr><tr id="257e80dd-c933-801e-8950-f66ae52baadb"><td id="f@|a" class="">org_id</td><td id="ENs&gt;" class="">Org ID</td><td id="n;Aj" class="">CHAR(36)</td><td id="GJrk" class="">Tenant boundary</td><td id="fEl|" class="">FK → organizations.id</td></tr><tr id="257e80dd-c933-800d-a9bf-c869b6efa5ad"><td id="f@|a" class="">user_id</td><td id="ENs&gt;" class="">User ID</td><td id="n;Aj" class="">CHAR(36)</td><td id="GJrk" class="">Token owner</td><td id="fEl|" class="">FK → users.id</td></tr><tr id="257e80dd-c933-80f9-b4da-f61af339387f"><td id="f@|a" class="">token_hash</td><td id="ENs&gt;" class="">Token Hash</td><td id="n;Aj" class="">VARCHAR(255)</td><td id="GJrk" class="">Hashed refresh token</td><td id="fEl|" class=""></td></tr><tr id="257e80dd-c933-8062-9ed9-e45bbabb3c18"><td id="f@|a" class="">expires_at</td><td id="ENs&gt;" class="">Expires At</td><td id="n;Aj" class="">TIMESTAMP</td><td id="GJrk" class="">Expiration time</td><td id="fEl|" class=""></td></tr><tr id="257e80dd-c933-8049-825b-cfc544450625"><td id="f@|a" class="">created_at</td><td id="ENs&gt;" class="">Created At</td><td id="n;Aj" class="">TIMESTAMP</td><td id="GJrk" class="">Issued at</td><td id="fEl|" class=""></td></tr><tr id="257e80dd-c933-806d-b33e-dcbe7bd75bd7"><td id="f@|a" class="">revoked_at</td><td id="ENs&gt;" class="">Revoked At</td><td id="n;Aj" class="">TIMESTAMP</td><td id="GJrk" class="">If revoked</td><td id="fEl|" class=""></td></tr></tbody></table><hr id="257e80dd-c933-8008-9592-e230a14ed23d"/><h3 id="257e80dd-c933-808a-a028-ed14b56df29f" class=""><strong>Audit Logs</strong></h3><table id="257e80dd-c933-80cd-b89d-d833bea3caba" class="simple-table"><thead class="simple-table-header"><tr id="257e80dd-c933-80ed-bbdd-c749c5348799"><th id="`RNa" class="simple-table-header-color simple-table-header"><strong>Column</strong></th><th id="X`d=" class="simple-table-header-color simple-table-header"><strong>Alias Name</strong></th><th id="M[Bd" class="simple-table-header-color simple-table-header"><strong>Type</strong></th><th id="\SjX" class="simple-table-header-color simple-table-header"><strong>Description</strong></th><th id="nRv~" class="simple-table-header-color simple-table-header"><strong>Linked To</strong></th></tr></thead><tbody><tr id="257e80dd-c933-8051-b5ef-c4e1ae651550"><td id="`RNa" class="">id</td><td id="X`d=" class="">Log ID</td><td id="M[Bd" class="">BIGINT</td><td id="\SjX" class="">Auto‑increment log row</td><td id="nRv~" class="">PK</td></tr><tr id="257e80dd-c933-80c5-bb70-f9a915251a66"><td id="`RNa" class="">org_id</td><td id="X`d=" class="">Org ID</td><td id="M[Bd" class="">CHAR(36)</td><td id="\SjX" class="">Tenant boundary</td><td id="nRv~" class="">FK → organizations.id</td></tr><tr id="257e80dd-c933-80df-a66c-dc9883aa0df4"><td id="`RNa" class="">actor_id</td><td id="X`d=" class="">Actor (User)</td><td id="M[Bd" class="">CHAR(36)</td><td id="\SjX" class="">Who did the action</td><td id="nRv~" class="">FK → users.id</td></tr><tr id="257e80dd-c933-80bc-a9d2-ed7cf7f83657"><td id="`RNa" class="">entity</td><td id="X`d=" class="">Entity</td><td id="M[Bd" class="">VARCHAR(50)</td><td id="\SjX" class="">Table/entity name (e.g., booking)</td><td id="nRv~" class=""></td></tr><tr id="257e80dd-c933-8087-beb4-dcf804383ca4"><td id="`RNa" class="">entity_id</td><td id="X`d=" class="">Entity ID</td><td id="M[Bd" class="">CHAR(36)</td><td id="\SjX" class="">Row impacted</td><td id="nRv~" class=""></td></tr><tr id="257e80dd-c933-80c0-8f74-fe58efb0ad89"><td id="`RNa" class="">action</td><td id="X`d=" class="">Action</td><td id="M[Bd" class="">VARCHAR(50)</td><td id="\SjX" class="">CREATE/UPDATE/DELETE/STATUS_CHANGE/LOGIN/LOGOUT</td><td id="nRv~" class=""></td></tr><tr id="257e80dd-c933-80d4-9c3c-f6c7f12b363c"><td id="`RNa" class="">diff</td><td id="X`d=" class="">Change Set</td><td id="M[Bd" class="">JSON</td><td id="\SjX" class="">Before/After field deltas</td><td id="nRv~" class=""></td></tr><tr id="257e80dd-c933-807c-92d4-f94a499b7e7d"><td id="`RNa" class="">ip</td><td id="X`d=" class="">IP Address</td><td id="M[Bd" class="">VARCHAR(50)</td><td id="\SjX" class="">IPv4/IPv6 text</td><td id="nRv~" class=""></td></tr><tr id="257e80dd-c933-80ae-97ea-c6f9ef0699d6"><td id="`RNa" class="">user_agent</td><td id="X`d=" class="">User Agent</td><td id="M[Bd" class="">TEXT</td><td id="\SjX" class="">Browser/device</td><td id="nRv~" class=""></td></tr><tr id="257e80dd-c933-804e-ad1b-c37c93820540"><td id="`RNa" class="">created_at</td><td id="X`d=" class="">Logged At</td><td id="M[Bd" class="">TIMESTAMP</td><td id="\SjX" class="">When logged</td><td id="nRv~" class=""></td></tr></tbody></table><hr id="257e80dd-c933-8026-94d9-c30075ef3b61"/><h2 id="257e80dd-c933-80a1-90cc-d0871e04ac40" class=""><strong>🏦 Accounts</strong></h2><h3 id="257e80dd-c933-8014-81fa-fb5e77262fd5" class=""><strong>Accounts (Bank/UPI)</strong></h3><table id="257e80dd-c933-8008-9baf-e899d563f683" class="simple-table"><thead class="simple-table-header"><tr id="257e80dd-c933-801c-a59e-ec055ebd4472"><th id="z&lt;XP" class="simple-table-header-color simple-table-header"><strong>Column</strong></th><th id="?y}z" class="simple-table-header-color simple-table-header"><strong>Alias Name</strong></th><th id="&lt;=kf" class="simple-table-header-color simple-table-header"><strong>Type</strong></th><th id="qFRi" class="simple-table-header-color simple-table-header"><strong>Description</strong></th><th id="`t`E" class="simple-table-header-color simple-table-header"><strong>Linked To</strong></th></tr></thead><tbody><tr id="257e80dd-c933-80e2-a047-db236d58bd5b"><td id="z&lt;XP" class="">id</td><td id="?y}z" class="">Account ID</td><td id="&lt;=kf" class="">CHAR(36)</td><td id="qFRi" class="">Bank/UPI account</td><td id="`t`E" class="">PK</td></tr><tr id="257e80dd-c933-8001-81e3-f37537eafc85"><td id="z&lt;XP" class="">org_id</td><td id="?y}z" class="">Org ID</td><td id="&lt;=kf" class="">CHAR(36)</td><td id="qFRi" class="">Tenant boundary</td><td id="`t`E" class="">FK → organizations.id</td></tr><tr id="257e80dd-c933-8023-937a-ea27ee8e694c"><td id="z&lt;XP" class="">bank_name</td><td id="?y}z" class="">Bank Name</td><td id="&lt;=kf" class="">VARCHAR(255)</td><td id="qFRi" class=""></td><td id="`t`E" class=""></td></tr><tr id="257e80dd-c933-802e-bd3d-d2ebfa1ad51d"><td id="z&lt;XP" class="">ifsc_code</td><td id="?y}z" class="">IFSC Code</td><td id="&lt;=kf" class="">VARCHAR(20)</td><td id="qFRi" class="">11‑char IFSC (app‑validated)</td><td id="`t`E" class=""></td></tr><tr id="257e80dd-c933-801b-a3df-c98252589135"><td id="z&lt;XP" class="">branch_name</td><td id="?y}z" class="">Branch</td><td id="&lt;=kf" class="">VARCHAR(255)</td><td id="qFRi" class=""></td><td id="`t`E" class=""></td></tr><tr id="257e80dd-c933-806f-97e7-f3c897cc9920"><td id="z&lt;XP" class="">account_no</td><td id="?y}z" class="">Account Number</td><td id="&lt;=kf" class="">VARCHAR(100)</td><td id="qFRi" class="">Sensitive (mask on read)</td><td id="`t`E" class=""></td></tr><tr id="257e80dd-c933-807e-b9f9-d3b4308accf5"><td id="z&lt;XP" class="">upi_id</td><td id="?y}z" class="">UPI ID</td><td id="&lt;=kf" class="">VARCHAR(100)</td><td id="qFRi" class="">name@bank (validated)</td><td id="`t`E" class=""></td></tr><tr id="257e80dd-c933-8062-9a7b-ce733fed289d"><td id="z&lt;XP" class="">is_active</td><td id="?y}z" class="">Active?</td><td id="&lt;=kf" class="">BOOLEAN</td><td id="qFRi" class="">Toggleable</td><td id="`t`E" class=""></td></tr><tr id="257e80dd-c933-804d-9f49-e867ec98d128"><td id="z&lt;XP" class="">created_by</td><td id="?y}z" class="">Created By</td><td id="&lt;=kf" class="">CHAR(36)</td><td id="qFRi" class="">User who added</td><td id="`t`E" class="">FK → users.id</td></tr><tr id="257e80dd-c933-80a1-954a-ff54dd0a1ed2"><td id="z&lt;XP" class="">updated_by</td><td id="?y}z" class="">Updated By</td><td id="&lt;=kf" class="">CHAR(36)</td><td id="qFRi" class="">User who last edited</td><td id="`t`E" class="">FK → users.id</td></tr><tr id="257e80dd-c933-8004-a01e-cd7863b9313b"><td id="z&lt;XP" class="">created_at</td><td id="?y}z" class="">Created At</td><td id="&lt;=kf" class="">TIMESTAMP</td><td id="qFRi" class=""></td><td id="`t`E" class=""></td></tr><tr id="257e80dd-c933-80bd-9b0d-e8dfeaca2924"><td id="z&lt;XP" class="">updated_at</td><td id="?y}z" class="">Updated At</td><td id="&lt;=kf" class="">TIMESTAMP</td><td id="qFRi" class=""></td><td id="`t`E" class=""></td></tr><tr id="257e80dd-c933-8063-93e5-cc125f3d07db"><td id="z&lt;XP" class="">archived_at</td><td id="?y}z" class="">Archived At</td><td id="&lt;=kf" class="">TIMESTAMP</td><td id="qFRi" class="">If archived</td><td id="`t`E" class=""></td></tr></tbody></table><p id="257e80dd-c933-8045-a20c-e35af2888e5c" class=""><em>Used by</em>: customers, vendors, and payments (optional from/to accounts).</p><hr id="257e80dd-c933-8032-a086-d35fd66efd27"/><h2 id="257e80dd-c933-8008-8a18-fec6a94d4c3d" class=""><strong>👥 Customers</strong></h2><h3 id="257e80dd-c933-8032-b96d-c1da2f761903" class=""><strong>Customers</strong></h3><table id="257e80dd-c933-8073-8145-e97aae88cb3c" class="simple-table"><thead class="simple-table-header"><tr id="257e80dd-c933-80ee-8f2e-e6b012344b33"><th id="C&lt;k&lt;" class="simple-table-header-color simple-table-header"><strong>Column</strong></th><th id="pP?l" class="simple-table-header-color simple-table-header"><strong>Alias Name</strong></th><th id="eDtR" class="simple-table-header-color simple-table-header"><strong>Type</strong></th><th id="?W?i" class="simple-table-header-color simple-table-header"><strong>Description</strong></th><th id="}I^`" class="simple-table-header-color simple-table-header"><strong>Linked To</strong></th></tr></thead><tbody><tr id="257e80dd-c933-8008-ad05-ceba4b03ca8e"><td id="C&lt;k&lt;" class="">id</td><td id="pP?l" class="">Customer ID</td><td id="eDtR" class="">CHAR(36)</td><td id="?W?i" class="">Unique customer</td><td id="}I^`" class="">PK</td></tr><tr id="257e80dd-c933-8053-a80f-e31e67858596"><td id="C&lt;k&lt;" class="">org_id</td><td id="pP?l" class="">Org ID</td><td id="eDtR" class="">CHAR(36)</td><td id="?W?i" class="">Tenant boundary</td><td id="}I^`" class="">FK → organizations.id</td></tr><tr id="257e80dd-c933-8017-be58-d677b0555adc"><td id="C&lt;k&lt;" class="">name</td><td id="pP?l" class="">Customer Name</td><td id="eDtR" class="">VARCHAR(255)</td><td id="?W?i" class=""></td><td id="}I^`" class=""></td></tr><tr id="257e80dd-c933-809d-bdff-e7ea44e6a8c4"><td id="C&lt;k&lt;" class="">phone</td><td id="pP?l" class="">Phone</td><td id="eDtR" class="">VARCHAR(50)</td><td id="?W?i" class=""></td><td id="}I^`" class=""></td></tr><tr id="257e80dd-c933-8007-8b21-da922b1967f8"><td id="C&lt;k&lt;" class="">email</td><td id="pP?l" class="">Email</td><td id="eDtR" class="">VARCHAR(255)</td><td id="?W?i" class=""></td><td id="}I^`" class=""></td></tr><tr id="257e80dd-c933-802d-b24b-cd6579638831"><td id="C&lt;k&lt;" class="">passport_no</td><td id="pP?l" class="">Passport</td><td id="eDtR" class="">VARCHAR(50)</td><td id="?W?i" class="">Sensitive</td><td id="}I^`" class=""></td></tr><tr id="257e80dd-c933-80cf-8ae3-eba646fc3f0e"><td id="C&lt;k&lt;" class="">aadhaar_no</td><td id="pP?l" class="">Aadhaar</td><td id="eDtR" class="">VARCHAR(20)</td><td id="?W?i" class="">Sensitive</td><td id="}I^`" class=""></td></tr><tr id="257e80dd-c933-80ed-8cff-cda3452ebe5a"><td id="C&lt;k&lt;" class="">visa_no</td><td id="pP?l" class="">Visa No.</td><td id="eDtR" class="">VARCHAR(50)</td><td id="?W?i" class=""></td><td id="}I^`" class=""></td></tr><tr id="257e80dd-c933-8051-98b0-ff924c930282"><td id="C&lt;k&lt;" class="">gstin</td><td id="pP?l" class="">GSTIN</td><td id="eDtR" class="">VARCHAR(15)</td><td id="?W?i" class="">15 chars (validated)</td><td id="}I^`" class=""></td></tr><tr id="257e80dd-c933-8074-bcbf-e6050eea8693"><td id="C&lt;k&lt;" class="">account_id</td><td id="pP?l" class="">Linked Account</td><td id="eDtR" class="">CHAR(36)</td><td id="?W?i" class="">Refund/settlement account</td><td id="}I^`" class="">FK → accounts.id</td></tr><tr id="257e80dd-c933-80d7-acfc-e9c71d30012d"><td id="C&lt;k&lt;" class="">total_bookings</td><td id="pP?l" class="">Total Bookings</td><td id="eDtR" class="">INT</td><td id="?W?i" class="">Maintained by triggers/reports</td><td id="}I^`" class=""></td></tr><tr id="257e80dd-c933-80a9-a0e3-ca43e649fd4c"><td id="C&lt;k&lt;" class="">created_by</td><td id="pP?l" class="">Created By</td><td id="eDtR" class="">CHAR(36)</td><td id="?W?i" class="">User who added</td><td id="}I^`" class="">FK → users.id</td></tr><tr id="257e80dd-c933-8022-bce8-d864eeb13300"><td id="C&lt;k&lt;" class="">updated_by</td><td id="pP?l" class="">Updated By</td><td id="eDtR" class="">CHAR(36)</td><td id="?W?i" class="">User who edited</td><td id="}I^`" class="">FK → users.id</td></tr><tr id="257e80dd-c933-80e2-abe2-c128675778a5"><td id="C&lt;k&lt;" class="">is_deleted</td><td id="pP?l" class="">Deleted?</td><td id="eDtR" class="">BOOLEAN</td><td id="?W?i" class="">Soft delete flag</td><td id="}I^`" class=""></td></tr><tr id="257e80dd-c933-80f7-9916-ffddfdbed153"><td id="C&lt;k&lt;" class="">archived_at</td><td id="pP?l" class="">Archived At</td><td id="eDtR" class="">TIMESTAMP</td><td id="?W?i" class="">If archived</td><td id="}I^`" class=""></td></tr><tr id="257e80dd-c933-80f1-91cd-c544201fbef3"><td id="C&lt;k&lt;" class="">created_at</td><td id="pP?l" class="">Created At</td><td id="eDtR" class="">TIMESTAMP</td><td id="?W?i" class=""></td><td id="}I^`" class=""></td></tr><tr id="257e80dd-c933-80ef-8cbc-fdde221258fb"><td id="C&lt;k&lt;" class="">updated_at</td><td id="pP?l" class="">Updated At</td><td id="eDtR" class="">TIMESTAMP</td><td id="?W?i" class=""></td><td id="}I^`" class=""></td></tr></tbody></table><hr id="257e80dd-c933-8002-93ef-ca0fda1e19f7"/><h2 id="257e80dd-c933-80c8-9842-f294b8e8d482" class=""><strong>🏨 Vendors</strong></h2><h3 id="257e80dd-c933-807c-9e9c-ffee4105f162" class=""><strong>Vendors</strong></h3><table id="257e80dd-c933-80ae-ac90-e1414affcc2b" class="simple-table"><thead class="simple-table-header"><tr id="257e80dd-c933-805b-8ab9-ffe157a17923"><th id="?x`n" class="simple-table-header-color simple-table-header"><strong>Column</strong></th><th id="[owe" class="simple-table-header-color simple-table-header"><strong>Alias Name</strong></th><th id="Awwv" class="simple-table-header-color simple-table-header"><strong>Type</strong></th><th id="AKZt" class="simple-table-header-color simple-table-header"><strong>Description</strong></th><th id="h=T;" class="simple-table-header-color simple-table-header"><strong>Linked To</strong></th></tr></thead><tbody><tr id="257e80dd-c933-8036-9199-f5d1083198df"><td id="?x`n" class="">id</td><td id="[owe" class="">Vendor ID</td><td id="Awwv" class="">CHAR(36)</td><td id="AKZt" class="">Unique vendor</td><td id="h=T;" class="">PK</td></tr><tr id="257e80dd-c933-8033-9cfd-d17949d741ea"><td id="?x`n" class="">org_id</td><td id="[owe" class="">Org ID</td><td id="Awwv" class="">CHAR(36)</td><td id="AKZt" class="">Tenant boundary</td><td id="h=T;" class="">FK → organizations.id</td></tr><tr id="257e80dd-c933-809b-b955-c4f036e7238f"><td id="?x`n" class="">name</td><td id="[owe" class="">Vendor Name</td><td id="Awwv" class="">VARCHAR(255)</td><td id="AKZt" class=""></td><td id="h=T;" class=""></td></tr><tr id="257e80dd-c933-80c1-9964-dd6ec6efab8d"><td id="?x`n" class="">poc_name</td><td id="[owe" class="">Contact Person</td><td id="Awwv" class="">VARCHAR(255)</td><td id="AKZt" class="">POC</td><td id="h=T;" class=""></td></tr><tr id="257e80dd-c933-8079-85c3-ee5ae7b6d6d3"><td id="?x`n" class="">phone</td><td id="[owe" class="">Phone</td><td id="Awwv" class="">VARCHAR(50)</td><td id="AKZt" class=""></td><td id="h=T;" class=""></td></tr><tr id="257e80dd-c933-80d3-a02c-d6a8e8ea9ac4"><td id="?x`n" class="">email</td><td id="[owe" class="">Email</td><td id="Awwv" class="">VARCHAR(255)</td><td id="AKZt" class=""></td><td id="h=T;" class=""></td></tr><tr id="257e80dd-c933-8053-ba11-c847a0dd9b6c"><td id="?x`n" class="">service_type</td><td id="[owe" class="">Service Type</td><td id="Awwv" class="">ENUM</td><td id="AKZt" class="">Airline/Hotel/Rail/Bus/Cab/DMC/Visa/Insurance/Other</td><td id="h=T;" class=""></td></tr><tr id="257e80dd-c933-80b6-8201-dbac9a31818c"><td id="?x`n" class="">gstin</td><td id="[owe" class="">GSTIN</td><td id="Awwv" class="">VARCHAR(15)</td><td id="AKZt" class="">15 chars (validated)</td><td id="h=T;" class=""></td></tr><tr id="257e80dd-c933-8020-8dcd-f62ab59ea111"><td id="?x`n" class="">account_id</td><td id="[owe" class="">Linked Account</td><td id="Awwv" class="">CHAR(36)</td><td id="AKZt" class="">Payable/refund account</td><td id="h=T;" class="">FK → accounts.id</td></tr><tr id="257e80dd-c933-80cb-94f2-eedac8b15517"><td id="?x`n" class="">total_expense</td><td id="[owe" class="">Total Expense</td><td id="Awwv" class="">DECIMAL(14,2)</td><td id="AKZt" class="">Sum of vendor costs</td><td id="h=T;" class=""></td></tr><tr id="257e80dd-c933-80d8-ae27-df907b83cf53"><td id="?x`n" class="">total_bookings</td><td id="[owe" class="">Total Bookings</td><td id="Awwv" class="">INT</td><td id="AKZt" class="">Optional metric</td><td id="h=T;" class=""></td></tr><tr id="257e80dd-c933-807d-ad36-fc17c5b4b6ce"><td id="?x`n" class="">created_by</td><td id="[owe" class="">Created By</td><td id="Awwv" class="">CHAR(36)</td><td id="AKZt" class="">User who added</td><td id="h=T;" class="">FK → users.id</td></tr><tr id="257e80dd-c933-8015-b5ff-e29d1ae1744d"><td id="?x`n" class="">updated_by</td><td id="[owe" class="">Updated By</td><td id="Awwv" class="">CHAR(36)</td><td id="AKZt" class="">User who edited</td><td id="h=T;" class="">FK → users.id</td></tr><tr id="257e80dd-c933-80b0-81f0-e0812e11bf25"><td id="?x`n" class="">is_deleted</td><td id="[owe" class="">Deleted?</td><td id="Awwv" class="">BOOLEAN</td><td id="AKZt" class="">Soft delete</td><td id="h=T;" class=""></td></tr><tr id="257e80dd-c933-8007-aa5f-fb6549285c98"><td id="?x`n" class="">archived_at</td><td id="[owe" class="">Archived At</td><td id="Awwv" class="">TIMESTAMP</td><td id="AKZt" class="">If archived</td><td id="h=T;" class=""></td></tr><tr id="257e80dd-c933-8064-831d-d92ba31cbb62"><td id="?x`n" class="">created_at</td><td id="[owe" class="">Created At</td><td id="Awwv" class="">TIMESTAMP</td><td id="AKZt" class=""></td><td id="h=T;" class=""></td></tr><tr id="257e80dd-c933-803a-a123-e6ecbba21115"><td id="?x`n" class="">updated_at</td><td id="[owe" class="">Updated At</td><td id="Awwv" class="">TIMESTAMP</td><td id="AKZt" class=""></td><td id="h=T;" class=""></td></tr></tbody></table><hr id="257e80dd-c933-8061-881b-d5a268fddea0"/><h2 id="257e80dd-c933-80f4-9333-df375bdb92fc" class=""><strong>📑 Bookings &amp; Travel</strong></h2><h3 id="257e80dd-c933-800b-bbfa-ca0b33dc9259" class=""><strong>Bookings (Header)</strong></h3><table id="257e80dd-c933-80ce-9440-cf2f2df65f7d" class="simple-table"><thead class="simple-table-header"><tr id="257e80dd-c933-80ac-a90b-c715826b6a5f"><th id="tADf" class="simple-table-header-color simple-table-header"><strong>Column</strong></th><th id="OETB" class="simple-table-header-color simple-table-header"><strong>Alias Name</strong></th><th id="[uE?" class="simple-table-header-color simple-table-header"><strong>Type</strong></th><th id="JpR?" class="simple-table-header-color simple-table-header"><strong>Description</strong></th><th id="QKQo" class="simple-table-header-color simple-table-header"><strong>Linked To</strong></th></tr></thead><tbody><tr id="257e80dd-c933-805b-803a-d09fb0169d9a"><td id="tADf" class="">id</td><td id="OETB" class="">Booking ID</td><td id="[uE?" class="">CHAR(36)</td><td id="JpR?" class="">Unique booking</td><td id="QKQo" class="">PK</td></tr><tr id="257e80dd-c933-8005-9189-d2e6df73cd3a"><td id="tADf" class="">org_id</td><td id="OETB" class="">Org ID</td><td id="[uE?" class="">CHAR(36)</td><td id="JpR?" class="">Tenant boundary</td><td id="QKQo" class="">FK → organizations.id</td></tr><tr id="257e80dd-c933-80e0-b949-f3a19f969664"><td id="tADf" class="">customer_id</td><td id="OETB" class="">Customer</td><td id="[uE?" class="">CHAR(36)</td><td id="JpR?" class="">Booker/Traveler</td><td id="QKQo" class="">FK → customers.id</td></tr><tr id="257e80dd-c933-8035-ae44-e72040451fe1"><td id="tADf" class="">package_name</td><td id="OETB" class="">Package Name</td><td id="[uE?" class="">VARCHAR(255)</td><td id="JpR?" class="">Product/package</td><td id="QKQo" class=""></td></tr><tr id="257e80dd-c933-8076-8c79-cf3a2af6224b"><td id="tADf" class="">booking_date</td><td id="OETB" class="">Booking Date</td><td id="[uE?" class="">DATE</td><td id="JpR?" class="">When created</td><td id="QKQo" class=""></td></tr><tr id="257e80dd-c933-8013-8e24-d702b2e89d06"><td id="tADf" class="">pax_count</td><td id="OETB" class="">PAX Count</td><td id="[uE?" class="">INT</td><td id="JpR?" class="">No. of passengers</td><td id="QKQo" class=""></td></tr><tr id="257e80dd-c933-8044-b691-dd4fd066a5d6"><td id="tADf" class="">primary_pax_name</td><td id="OETB" class="">Primary PAX</td><td id="[uE?" class="">VARCHAR(255)</td><td id="JpR?" class="">Lead traveler</td><td id="QKQo" class=""></td></tr><tr id="257e80dd-c933-8036-8d1f-c48c82c5ee4c"><td id="tADf" class="">pnr_no</td><td id="OETB" class="">Master PNR</td><td id="[uE?" class="">VARCHAR(100)</td><td id="JpR?" class="">Optional global PNR</td><td id="QKQo" class=""></td></tr><tr id="257e80dd-c933-801d-90be-e6d4f8868e98"><td id="tADf" class="">mode_of_journey</td><td id="OETB" class="">Dominant Mode</td><td id="[uE?" class="">VARCHAR(50)</td><td id="JpR?" class="">Display/Filtering</td><td id="QKQo" class=""></td></tr><tr id="257e80dd-c933-8088-b99f-fc12e993b10c"><td id="tADf" class="">currency</td><td id="OETB" class="">Currency</td><td id="[uE?" class="">VARCHAR(10)</td><td id="JpR?" class="">e.g., INR, USD</td><td id="QKQo" class=""></td></tr><tr id="257e80dd-c933-803e-90c2-ce63dd73cdf3"><td id="tADf" class="">travel_start_at</td><td id="OETB" class="">Travel Start</td><td id="[uE?" class="">TIMESTAMP</td><td id="JpR?" class="">Auto: min(dep/check_in)</td><td id="QKQo" class=""></td></tr><tr id="257e80dd-c933-8076-952c-cbfb74b2d446"><td id="tADf" class="">travel_end_at</td><td id="OETB" class="">Travel End</td><td id="[uE?" class="">TIMESTAMP</td><td id="JpR?" class="">Auto: max(arr/check_out)</td><td id="QKQo" class=""></td></tr><tr id="257e80dd-c933-80c8-a9cf-dd31bf62d2ba"><td id="tADf" class="">total_amount</td><td id="OETB" class="">Total Amount</td><td id="[uE?" class="">DECIMAL(14,2)</td><td id="JpR?" class="">Gross total</td><td id="QKQo" class=""></td></tr><tr id="257e80dd-c933-8020-871b-f35029ab33ea"><td id="tADf" class="">paid_amount</td><td id="OETB" class="">Paid Amount</td><td id="[uE?" class="">DECIMAL(14,2)</td><td id="JpR?" class="">From payments</td><td id="QKQo" class=""></td></tr><tr id="257e80dd-c933-8081-a04f-ef2c03a2acc3"><td id="tADf" class="">due_amount</td><td id="OETB" class="">Due Amount</td><td id="[uE?" class="">DECIMAL(14,2)</td><td id="JpR?" class="">Total − Paid</td><td id="QKQo" class=""></td></tr><tr id="257e80dd-c933-80b3-8ed6-ce831e159e8d"><td id="tADf" class="">advance_amount</td><td id="OETB" class="">Advance</td><td id="[uE?" class="">DECIMAL(14,2)</td><td id="JpR?" class="">Collected upfront</td><td id="QKQo" class=""></td></tr><tr id="257e80dd-c933-8097-add3-cb4baade82ca"><td id="tADf" class="">status</td><td id="OETB" class="">Status</td><td id="[uE?" class="">ENUM</td><td id="JpR?" class="">Draft/Confirmed/Ticketed/In Progress/Completed/Cancelled/Refunded</td><td id="QKQo" class=""></td></tr><tr id="257e80dd-c933-80c9-9e4f-ef4766f83793"><td id="tADf" class="">created_by</td><td id="OETB" class="">Created By</td><td id="[uE?" class="">CHAR(36)</td><td id="JpR?" class="">User who created</td><td id="QKQo" class="">FK → users.id</td></tr><tr id="257e80dd-c933-801c-814d-d5767239e0b4"><td id="tADf" class="">updated_by</td><td id="OETB" class="">Updated By</td><td id="[uE?" class="">CHAR(36)</td><td id="JpR?" class="">User who edited</td><td id="QKQo" class="">FK → users.id</td></tr><tr id="257e80dd-c933-8042-abea-d00577eb90c3"><td id="tADf" class="">is_deleted</td><td id="OETB" class="">Deleted?</td><td id="[uE?" class="">BOOLEAN</td><td id="JpR?" class="">Soft delete</td><td id="QKQo" class=""></td></tr><tr id="257e80dd-c933-802a-bd5c-edcc653aae82"><td id="tADf" class="">archived_at</td><td id="OETB" class="">Archived At</td><td id="[uE?" class="">TIMESTAMP</td><td id="JpR?" class="">If archived</td><td id="QKQo" class=""></td></tr><tr id="257e80dd-c933-8040-a23d-e495a42ba253"><td id="tADf" class="">created_at</td><td id="OETB" class="">Created At</td><td id="[uE?" class="">TIMESTAMP</td><td id="JpR?" class=""></td><td id="QKQo" class=""></td></tr><tr id="257e80dd-c933-80ef-8d86-ed01dea11c4d"><td id="tADf" class="">updated_at</td><td id="OETB" class="">Updated At</td><td id="[uE?" class="">TIMESTAMP</td><td id="JpR?" class=""></td><td id="QKQo" class=""></td></tr></tbody></table><hr id="257e80dd-c933-8099-a267-fdc877e3886b"/><h3 id="257e80dd-c933-8055-be11-e1685a8bbca7" class=""><strong>Booking PAX (Passengers)</strong></h3><table id="257e80dd-c933-80a8-888e-c9eb8f94d7d2" class="simple-table"><thead class="simple-table-header"><tr id="257e80dd-c933-80f2-9089-c714d7c47215"><th id="B&lt;Ln" class="simple-table-header-color simple-table-header"><strong>Column</strong></th><th id="R}Et" class="simple-table-header-color simple-table-header"><strong>Alias Name</strong></th><th id="Dk=~" class="simple-table-header-color simple-table-header"><strong>Type</strong></th><th id="?qFg" class="simple-table-header-color simple-table-header"><strong>Description</strong></th><th id="QUts" class="simple-table-header-color simple-table-header"><strong>Linked To</strong></th></tr></thead><tbody><tr id="257e80dd-c933-808e-a7cc-fe6c548488cd"><td id="B&lt;Ln" class="">id</td><td id="R}Et" class="">PAX ID</td><td id="Dk=~" class="">CHAR(36)</td><td id="?qFg" class="">Passenger row</td><td id="QUts" class="">PK</td></tr><tr id="257e80dd-c933-8093-a3fd-e28d7c5e9a95"><td id="B&lt;Ln" class="">org_id</td><td id="R}Et" class="">Org ID</td><td id="Dk=~" class="">CHAR(36)</td><td id="?qFg" class="">Tenant boundary</td><td id="QUts" class="">FK → organizations.id</td></tr><tr id="257e80dd-c933-8060-bb44-e4ede49ce12e"><td id="B&lt;Ln" class="">booking_id</td><td id="R}Et" class="">Booking</td><td id="Dk=~" class="">CHAR(36)</td><td id="?qFg" class="">Parent booking</td><td id="QUts" class="">FK → bookings.id</td></tr><tr id="257e80dd-c933-80e3-8803-e0ebccc7736e"><td id="B&lt;Ln" class="">pax_name</td><td id="R}Et" class="">Passenger Name</td><td id="Dk=~" class="">VARCHAR(255)</td><td id="?qFg" class=""></td><td id="QUts" class=""></td></tr><tr id="257e80dd-c933-8002-9fb4-e2f520305c1c"><td id="B&lt;Ln" class="">pax_type</td><td id="R}Et" class="">PAX Type</td><td id="Dk=~" class="">ENUM</td><td id="?qFg" class="">ADT/CHD/INF</td><td id="QUts" class=""></td></tr><tr id="257e80dd-c933-8004-9c60-c3d965a95dbf"><td id="B&lt;Ln" class="">passport_no</td><td id="R}Et" class="">Passport</td><td id="Dk=~" class="">VARCHAR(50)</td><td id="?qFg" class="">Sensitive</td><td id="QUts" class=""></td></tr><tr id="257e80dd-c933-8097-b863-c95d25ee9b1c"><td id="B&lt;Ln" class="">dob</td><td id="R}Et" class="">Date of Birth</td><td id="Dk=~" class="">DATE</td><td id="?qFg" class="">Optional</td><td id="QUts" class=""></td></tr></tbody></table><hr id="257e80dd-c933-80c5-9efe-c020c74d8b9f"/><h3 id="257e80dd-c933-8020-89f5-c1328378a901" class=""><strong>Booking Itineraries</strong></h3><table id="257e80dd-c933-80a2-bc20-f812587e649f" class="simple-table"><thead class="simple-table-header"><tr id="257e80dd-c933-80be-850e-db5c8ace0d9b"><th id="tMah" class="simple-table-header-color simple-table-header"><strong>Column</strong></th><th id="k}=n" class="simple-table-header-color simple-table-header"><strong>Alias Name</strong></th><th id="Xs&gt;M" class="simple-table-header-color simple-table-header"><strong>Type</strong></th><th id="nHH_" class="simple-table-header-color simple-table-header"><strong>Description</strong></th><th id="eiFf" class="simple-table-header-color simple-table-header"><strong>Linked To</strong></th></tr></thead><tbody><tr id="257e80dd-c933-8013-83f8-feb130c0ac82"><td id="tMah" class="">id</td><td id="k}=n" class="">Itinerary ID</td><td id="Xs&gt;M" class="">CHAR(36)</td><td id="nHH_" class="">Logical trip group</td><td id="eiFf" class="">PK</td></tr><tr id="257e80dd-c933-80f2-ad59-c85731c712d3"><td id="tMah" class="">org_id</td><td id="k}=n" class="">Org ID</td><td id="Xs&gt;M" class="">CHAR(36)</td><td id="nHH_" class="">Tenant boundary</td><td id="eiFf" class="">FK → organizations.id</td></tr><tr id="257e80dd-c933-80ca-8763-da1a375ac87b"><td id="tMah" class="">booking_id</td><td id="k}=n" class="">Booking</td><td id="Xs&gt;M" class="">CHAR(36)</td><td id="nHH_" class="">Parent booking</td><td id="eiFf" class="">FK → bookings.id</td></tr><tr id="257e80dd-c933-806b-b8e0-c834e22cd5de"><td id="tMah" class="">name</td><td id="k}=n" class="">Itinerary Name</td><td id="Xs&gt;M" class="">VARCHAR(255)</td><td id="nHH_" class="">e.g., Outbound/Return/Hotel</td><td id="eiFf" class=""></td></tr><tr id="257e80dd-c933-8051-9684-c9dbf571f8f1"><td id="tMah" class="">seq_no</td><td id="k}=n" class="">Sequence No.</td><td id="Xs&gt;M" class="">INT</td><td id="nHH_" class="">Rendering order</td><td id="eiFf" class=""></td></tr></tbody></table><hr id="257e80dd-c933-801d-9da2-e9c9c6bc7c2e"/><h3 id="257e80dd-c933-803a-a7c2-cf41f3fbf1c4" class=""><strong>Booking Segments (Legs)</strong></h3><table id="257e80dd-c933-8011-8fcc-f5bc83d93019" class="simple-table"><thead class="simple-table-header"><tr id="257e80dd-c933-80d0-a044-ef4f9530628a"><th id="e`f{" class="simple-table-header-color simple-table-header"><strong>Column</strong></th><th id="kO{C" class="simple-table-header-color simple-table-header"><strong>Alias Name</strong></th><th id="msrx" class="simple-table-header-color simple-table-header"><strong>Type</strong></th><th id="Lf]P" class="simple-table-header-color simple-table-header"><strong>Description</strong></th><th id="gGgx" class="simple-table-header-color simple-table-header"><strong>Linked To</strong></th></tr></thead><tbody><tr id="257e80dd-c933-80c1-8faf-cded26bbae96"><td id="e`f{" class="">id</td><td id="kO{C" class="">Segment ID</td><td id="msrx" class="">CHAR(36)</td><td id="Lf]P" class="">A travel leg or stay</td><td id="gGgx" class="">PK</td></tr><tr id="257e80dd-c933-80b0-b9ab-db4bdfe02c1c"><td id="e`f{" class="">org_id</td><td id="kO{C" class="">Org ID</td><td id="msrx" class="">CHAR(36)</td><td id="Lf]P" class="">Tenant boundary</td><td id="gGgx" class="">FK → organizations.id</td></tr><tr id="257e80dd-c933-803b-a950-f3de38f4e114"><td id="e`f{" class="">itinerary_id</td><td id="kO{C" class="">Itinerary</td><td id="msrx" class="">CHAR(36)</td><td id="Lf]P" class="">Parent itinerary</td><td id="gGgx" class="">FK → booking_itineraries.id</td></tr><tr id="257e80dd-c933-80d7-af7a-efcf39e8bcf5"><td id="e`f{" class="">seq_no</td><td id="kO{C" class="">Sequence No.</td><td id="msrx" class="">INT</td><td id="Lf]P" class="">Order within itinerary</td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-80bd-bdd3-e289895b86c7"><td id="e`f{" class="">mode_of_journey</td><td id="kO{C" class="">Mode</td><td id="msrx" class="">ENUM</td><td id="Lf]P" class="">FLIGHT/TRAIN/BUS/HOTEL/CAB/OTHER</td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-8038-8844-da72de3394ad"><td id="e`f{" class="">carrier_code</td><td id="kO{C" class="">Carrier Code</td><td id="msrx" class="">VARCHAR(20)</td><td id="Lf]P" class="">Airline/Rail/Bus code</td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-8080-8d88-f3ab6c64fe68"><td id="e`f{" class="">number</td><td id="kO{C" class="">Service Number</td><td id="msrx" class="">VARCHAR(50)</td><td id="Lf]P" class="">Flight/Train/Bus no.</td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-80af-8ee4-e83242f5c504"><td id="e`f{" class="">dep_code</td><td id="kO{C" class="">Departure Code</td><td id="msrx" class="">VARCHAR(20)</td><td id="Lf]P" class="">IATA/Station/Stop</td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-804c-8b17-e4eb96b5bdf9"><td id="e`f{" class="">arr_code</td><td id="kO{C" class="">Arrival Code</td><td id="msrx" class="">VARCHAR(20)</td><td id="Lf]P" class="">IATA/Station/Stop</td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-80bc-b634-c8c1eef955b6"><td id="e`f{" class="">dep_at</td><td id="kO{C" class="">Departure At</td><td id="msrx" class="">TIMESTAMP</td><td id="Lf]P" class=""></td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-80e0-a63e-e838972365fd"><td id="e`f{" class="">arr_at</td><td id="kO{C" class="">Arrival At</td><td id="msrx" class="">TIMESTAMP</td><td id="Lf]P" class=""></td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-8003-beb4-c119dd6170d7"><td id="e`f{" class="">class_code</td><td id="kO{C" class="">Class</td><td id="msrx" class="">VARCHAR(20)</td><td id="Lf]P" class="">Cabin/Class</td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-8028-8219-d723e536d249"><td id="e`f{" class="">baggage</td><td id="kO{C" class="">Baggage</td><td id="msrx" class="">VARCHAR(50)</td><td id="Lf]P" class="">Allowance</td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-80c5-89fe-dea3420bdbd0"><td id="e`f{" class="">hotel_name</td><td id="kO{C" class="">Hotel Name</td><td id="msrx" class="">VARCHAR(255)</td><td id="Lf]P" class="">For hotel segments</td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-800f-b9b0-da7f3c4c8ffd"><td id="e`f{" class="">hotel_address</td><td id="kO{C" class="">Hotel Address</td><td id="msrx" class="">TEXT</td><td id="Lf]P" class=""></td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-801e-b15e-df6576f267ad"><td id="e`f{" class="">check_in</td><td id="kO{C" class="">Check‑in</td><td id="msrx" class="">TIMESTAMP</td><td id="Lf]P" class=""></td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-80f6-895f-c088bbdd0f0f"><td id="e`f{" class="">check_out</td><td id="kO{C" class="">Check‑out</td><td id="msrx" class="">TIMESTAMP</td><td id="Lf]P" class=""></td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-809c-b55c-dfdda2777a23"><td id="e`f{" class="">room_type</td><td id="kO{C" class="">Room Type</td><td id="msrx" class="">VARCHAR(50)</td><td id="Lf]P" class=""></td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-8052-8a11-e449cd1b9459"><td id="e`f{" class="">meal_plan</td><td id="kO{C" class="">Meal Plan</td><td id="msrx" class="">VARCHAR(50)</td><td id="Lf]P" class=""></td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-802c-a063-d1bb28e24e57"><td id="e`f{" class="">operator_name</td><td id="kO{C" class="">Operator</td><td id="msrx" class="">VARCHAR(255)</td><td id="Lf]P" class="">For bus/cab</td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-8036-abae-c7aeee7d7bab"><td id="e`f{" class="">boarding_point</td><td id="kO{C" class="">Boarding Point</td><td id="msrx" class="">VARCHAR(255)</td><td id="Lf]P" class=""></td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-80b3-a4d5-cf63fe035147"><td id="e`f{" class="">drop_point</td><td id="kO{C" class="">Drop Point</td><td id="msrx" class="">VARCHAR(255)</td><td id="Lf]P" class=""></td><td id="gGgx" class=""></td></tr><tr id="257e80dd-c933-8097-aa5c-e7c6dce784f3"><td id="e`f{" class="">misc</td><td id="kO{C" class="">Misc Data</td><td id="msrx" class="">JSON</td><td id="Lf]P" class="">Any extra key/values</td><td id="gGgx" class=""></td></tr></tbody></table><hr id="257e80dd-c933-8036-a9fb-e16c2702fa81"/><h2 id="257e80dd-c933-80de-8eed-cb43792c6894" class=""><strong>📂 Files &amp; OCR (optional but recommended)</strong></h2><h3 id="257e80dd-c933-802f-8c74-faa9694f1055" class=""><strong>Files</strong></h3><table id="257e80dd-c933-80ff-b4e4-dde51a045099" class="simple-table"><thead class="simple-table-header"><tr id="257e80dd-c933-8003-922e-dfe4d3e97dff"><th id="MaPQ" class="simple-table-header-color simple-table-header"><strong>Column</strong></th><th id="\puf" class="simple-table-header-color simple-table-header"><strong>Alias Name</strong></th><th id="LkC|" class="simple-table-header-color simple-table-header"><strong>Type</strong></th><th id="h_@D" class="simple-table-header-color simple-table-header"><strong>Description</strong></th><th id="~\{K" class="simple-table-header-color simple-table-header"><strong>Linked To</strong></th></tr></thead><tbody><tr id="257e80dd-c933-80c6-b580-cbb269e41d8b"><td id="MaPQ" class="">id</td><td id="\puf" class="">File ID</td><td id="LkC|" class="">CHAR(36)</td><td id="h_@D" class="">Stored file row</td><td id="~\{K" class="">PK</td></tr><tr id="257e80dd-c933-80ac-906c-e55e0349cf03"><td id="MaPQ" class="">org_id</td><td id="\puf" class="">Org ID</td><td id="LkC|" class="">CHAR(36)</td><td id="h_@D" class="">Tenant boundary</td><td id="~\{K" class="">FK → organizations.id</td></tr><tr id="257e80dd-c933-80e6-b21a-ec8e012af9cc"><td id="MaPQ" class="">booking_id</td><td id="\puf" class="">Booking</td><td id="LkC|" class="">CHAR(36)</td><td id="h_@D" class="">Related booking</td><td id="~\{K" class="">FK → bookings.id</td></tr><tr id="257e80dd-c933-80b6-ab90-e7c9eeabb811"><td id="MaPQ" class="">customer_id</td><td id="\puf" class="">Customer</td><td id="LkC|" class="">CHAR(36)</td><td id="h_@D" class="">Related customer</td><td id="~\{K" class="">FK → customers.id</td></tr><tr id="257e80dd-c933-80e6-bfc2-c667bc1ab735"><td id="MaPQ" class="">vendor_id</td><td id="\puf" class="">Vendor</td><td id="LkC|" class="">CHAR(36)</td><td id="h_@D" class="">Related vendor</td><td id="~\{K" class="">FK → vendors.id</td></tr><tr id="257e80dd-c933-802e-8162-c7e424810c83"><td id="MaPQ" class="">kind</td><td id="\puf" class="">File Type</td><td id="LkC|" class="">ENUM</td><td id="h_@D" class="">TICKET/INVOICE/VOUCHER/PASSPORT/VISA/OTHER</td><td id="~\{K" class=""></td></tr><tr id="257e80dd-c933-80f8-bb41-e1e7cce8e238"><td id="MaPQ" class="">path</td><td id="\puf" class="">File Path</td><td id="LkC|" class="">VARCHAR(500)</td><td id="h_@D" class="">Storage path or URL</td><td id="~\{K" class=""></td></tr><tr id="257e80dd-c933-80cf-9016-fff75fd79f59"><td id="MaPQ" class="">uploaded_by</td><td id="\puf" class="">Uploaded By</td><td id="LkC|" class="">CHAR(36)</td><td id="h_@D" class="">Uploader user</td><td id="~\{K" class="">FK → users.id</td></tr><tr id="257e80dd-c933-80e8-822b-e9fb17dce9ef"><td id="MaPQ" class="">uploaded_at</td><td id="\puf" class="">Uploaded At</td><td id="LkC|" class="">TIMESTAMP</td><td id="h_@D" class="">Upload timestamp</td><td id="~\{K" class=""></td></tr><tr id="257e80dd-c933-805b-9972-d222daf69f29"><td id="MaPQ" class="">is_deleted</td><td id="\puf" class="">Deleted?</td><td id="LkC|" class="">BOOLEAN</td><td id="h_@D" class="">Soft delete</td><td id="~\{K" class=""></td></tr></tbody></table><hr id="257e80dd-c933-801f-a964-e17805f4e8b1"/><h3 id="257e80dd-c933-80b0-b4e0-c1b47d0d08e1" class=""><strong>OCR Jobs (to keep raw extraction JSON) —</strong></h3><h3 id="257e80dd-c933-80b9-9041-c55502da32bc" class=""><strong>Optional</strong></h3><table id="257e80dd-c933-805c-b497-c86a96a32196" class="simple-table"><thead class="simple-table-header"><tr id="257e80dd-c933-806c-b83e-fddcb5594caf"><th id="LUbG" class="simple-table-header-color simple-table-header"><strong>Column</strong></th><th id="C@~n" class="simple-table-header-color simple-table-header"><strong>Alias Name</strong></th><th id="nTvI" class="simple-table-header-color simple-table-header"><strong>Type</strong></th><th id="ljr[" class="simple-table-header-color simple-table-header"><strong>Description</strong></th><th id="EO]h" class="simple-table-header-color simple-table-header"><strong>Linked To</strong></th></tr></thead><tbody><tr id="257e80dd-c933-8092-8e94-f4e3bb648125"><td id="LUbG" class="">id</td><td id="C@~n" class="">OCR Job ID</td><td id="nTvI" class="">CHAR(36)</td><td id="ljr[" class="">Job row</td><td id="EO]h" class="">PK</td></tr><tr id="257e80dd-c933-80cb-b99d-f6b8173ac33f"><td id="LUbG" class="">org_id</td><td id="C@~n" class="">Org ID</td><td id="nTvI" class="">CHAR(36)</td><td id="ljr[" class="">Tenant boundary</td><td id="EO]h" class="">FK → organizations.id</td></tr><tr id="257e80dd-c933-80f3-a570-fc4de738963a"><td id="LUbG" class="">file_id</td><td id="C@~n" class="">File</td><td id="nTvI" class="">CHAR(36)</td><td id="ljr[" class="">Source file (ticket/invoice)</td><td id="EO]h" class="">FK → files.id</td></tr><tr id="257e80dd-c933-80a9-b399-df828efdd803"><td id="LUbG" class="">booking_id</td><td id="C@~n" class="">Booking</td><td id="nTvI" class="">CHAR(36)</td><td id="ljr[" class="">Optional target booking</td><td id="EO]h" class="">FK → bookings.id</td></tr><tr id="257e80dd-c933-80cd-bf1b-c158f240a8b5"><td id="LUbG" class="">status</td><td id="C@~n" class="">Status</td><td id="nTvI" class="">ENUM</td><td id="ljr[" class="">PENDING/SUCCESS/FAILED</td><td id="EO]h" class=""></td></tr><tr id="257e80dd-c933-80e4-be67-c1f3e610966e"><td id="LUbG" class="">engine</td><td id="C@~n" class="">Engine</td><td id="nTvI" class="">VARCHAR(50)</td><td id="ljr[" class="">OCR engine name</td><td id="EO]h" class=""></td></tr><tr id="257e80dd-c933-800a-a9fe-d02853d9df1f"><td id="LUbG" class="">extracted_json</td><td id="C@~n" class="">Extracted JSON</td><td id="nTvI" class="">JSON</td><td id="ljr[" class="">Full raw payload</td><td id="EO]h" class=""></td></tr><tr id="257e80dd-c933-80cf-a307-ec172e37e634"><td id="LUbG" class="">created_at</td><td id="C@~n" class="">Created At</td><td id="nTvI" class="">TIMESTAMP</td><td id="ljr[" class="">Job created</td><td id="EO]h" class=""></td></tr><tr id="257e80dd-c933-8038-aa50-fa4fe48c5cea"><td id="LUbG" class="">updated_at</td><td id="C@~n" class="">Updated At</td><td id="nTvI" class="">TIMESTAMP</td><td id="ljr[" class="">Job updated</td><td id="EO]h" class=""></td></tr></tbody></table><hr id="257e80dd-c933-8055-85ca-db12b87a6b38"/><h2 id="257e80dd-c933-8087-963d-ff74c372de23" class=""><strong>🧾 Invoices (GST‑ready)</strong></h2><h3 id="257e80dd-c933-80c7-911b-e71d592a5af7" class=""><strong>Invoices</strong></h3><table id="257e80dd-c933-80be-9db2-e0a72e5d543d" class="simple-table"><thead class="simple-table-header"><tr id="257e80dd-c933-8074-8089-f2cf26360b9d"><th id="CkbA" class="simple-table-header-color simple-table-header"><strong>Column</strong></th><th id="Usza" class="simple-table-header-color simple-table-header"><strong>Alias Name</strong></th><th id="}YBb" class="simple-table-header-color simple-table-header"><strong>Type</strong></th><th id="y&lt;&gt;A" class="simple-table-header-color simple-table-header"><strong>Description</strong></th><th id="?=tw" class="simple-table-header-color simple-table-header"><strong>Linked To</strong></th></tr></thead><tbody><tr id="257e80dd-c933-8099-9e33-ec73516ebc90"><td id="CkbA" class="">id</td><td id="Usza" class="">Invoice ID</td><td id="}YBb" class="">CHAR(36)</td><td id="y&lt;&gt;A" class="">Invoice row</td><td id="?=tw" class="">PK</td></tr><tr id="257e80dd-c933-8069-bb83-c3e0109a7801"><td id="CkbA" class="">org_id</td><td id="Usza" class="">Org ID</td><td id="}YBb" class="">CHAR(36)</td><td id="y&lt;&gt;A" class="">Tenant boundary</td><td id="?=tw" class="">FK → organizations.id</td></tr><tr id="257e80dd-c933-8094-8676-e0933b1da3cb"><td id="CkbA" class="">booking_id</td><td id="Usza" class="">Booking</td><td id="}YBb" class="">CHAR(36)</td><td id="y&lt;&gt;A" class="">Related booking (if any)</td><td id="?=tw" class="">FK → bookings.id</td></tr><tr id="257e80dd-c933-8008-9af7-cc6db43f84c9"><td id="CkbA" class="">customer_id</td><td id="Usza" class="">Customer</td><td id="}YBb" class="">CHAR(36)</td><td id="y&lt;&gt;A" class="">Buyer (if B2C/B2B)</td><td id="?=tw" class="">FK → customers.id</td></tr><tr id="257e80dd-c933-809d-a709-c5d0a40d80ce"><td id="CkbA" class="">vendor_id</td><td id="Usza" class="">Vendor</td><td id="}YBb" class="">CHAR(36)</td><td id="y&lt;&gt;A" class="">Seller (if vendor invoice)</td><td id="?=tw" class="">FK → vendors.id</td></tr><tr id="257e80dd-c933-804c-9606-d408aab23ae1"><td id="CkbA" class="">invoice_no</td><td id="Usza" class="">Invoice No.</td><td id="}YBb" class="">VARCHAR(50)</td><td id="y&lt;&gt;A" class="">Human invoice number</td><td id="?=tw" class="">Unique per org</td></tr><tr id="257e80dd-c933-8061-b6be-d6d0bc3ec54f"><td id="CkbA" class="">invoice_date</td><td id="Usza" class="">Invoice Date</td><td id="}YBb" class="">DATE</td><td id="y&lt;&gt;A" class="">Issue date</td><td id="?=tw" class=""></td></tr><tr id="257e80dd-c933-80ad-9faa-d12b457dab9c"><td id="CkbA" class="">currency</td><td id="Usza" class="">Currency</td><td id="}YBb" class="">VARCHAR(10)</td><td id="y&lt;&gt;A" class="">INR by default</td><td id="?=tw" class=""></td></tr><tr id="257e80dd-c933-8000-9146-d4ed86cec452"><td id="CkbA" class="">place_of_supply</td><td id="Usza" class="">Place of Supply</td><td id="}YBb" class="">VARCHAR(2)</td><td id="y&lt;&gt;A" class="">State code (e.g., 07)</td><td id="?=tw" class=""></td></tr><tr id="257e80dd-c933-806b-94f4-cf4883e05108"><td id="CkbA" class="">buyer_gstin</td><td id="Usza" class="">Buyer GSTIN</td><td id="}YBb" class="">VARCHAR(15)</td><td id="y&lt;&gt;A" class="">From customer</td><td id="?=tw" class=""></td></tr><tr id="257e80dd-c933-8091-881a-c93d8e61771b"><td id="CkbA" class="">seller_gstin</td><td id="Usza" class="">Seller GSTIN</td><td id="}YBb" class="">VARCHAR(15)</td><td id="y&lt;&gt;A" class="">From vendor/you</td><td id="?=tw" class=""></td></tr><tr id="257e80dd-c933-80a9-be90-ca17555ca275"><td id="CkbA" class="">taxable_value</td><td id="Usza" class="">Taxable Value</td><td id="}YBb" class="">DECIMAL(14,2)</td><td id="y&lt;&gt;A" class="">Sum of pre‑tax</td><td id="?=tw" class=""></td></tr><tr id="257e80dd-c933-8056-bcaf-c27d0f92aee6"><td id="CkbA" class="">cgst_amount</td><td id="Usza" class="">CGST Amount</td><td id="}YBb" class="">DECIMAL(14,2)</td><td id="y&lt;&gt;A" class=""></td><td id="?=tw" class=""></td></tr><tr id="257e80dd-c933-803d-a302-d5b971c42fca"><td id="CkbA" class="">sgst_amount</td><td id="Usza" class="">SGST Amount</td><td id="}YBb" class="">DECIMAL(14,2)</td><td id="y&lt;&gt;A" class=""></td><td id="?=tw" class=""></td></tr><tr id="257e80dd-c933-80e0-9633-f07cee90018d"><td id="CkbA" class="">igst_amount</td><td id="Usza" class="">IGST Amount</td><td id="}YBb" class="">DECIMAL(14,2)</td><td id="y&lt;&gt;A" class=""></td><td id="?=tw" class=""></td></tr><tr id="257e80dd-c933-80e9-9a26-e2b7d5081e55"><td id="CkbA" class="">total_amount</td><td id="Usza" class="">Invoice Total</td><td id="}YBb" class="">DECIMAL(14,2)</td><td id="y&lt;&gt;A" class="">With taxes</td><td id="?=tw" class=""></td></tr><tr id="257e80dd-c933-80e0-b9b9-f7709ced7a0b"><td id="CkbA" class="">linked_file_id</td><td id="Usza" class="">Source File</td><td id="}YBb" class="">CHAR(36)</td><td id="y&lt;&gt;A" class="">PDF/Doc</td><td id="?=tw" class="">FK → files.id</td></tr><tr id="257e80dd-c933-80d0-a242-e0cae9bacc4e"><td id="CkbA" class="">created_by</td><td id="Usza" class="">Created By</td><td id="}YBb" class="">CHAR(36)</td><td id="y&lt;&gt;A" class="">User who created</td><td id="?=tw" class="">FK → users.id</td></tr><tr id="257e80dd-c933-80aa-98ca-dc64f91726f3"><td id="CkbA" class="">created_at</td><td id="Usza" class="">Created At</td><td id="}YBb" class="">TIMESTAMP</td><td id="y&lt;&gt;A" class=""></td><td id="?=tw" class=""></td></tr><tr id="257e80dd-c933-80cc-b082-cadd6dc2929b"><td id="CkbA" class="">updated_at</td><td id="Usza" class="">Updated At</td><td id="}YBb" class="">TIMESTAMP</td><td id="y&lt;&gt;A" class=""></td><td id="?=tw" class=""></td></tr></tbody></table><hr id="257e80dd-c933-8044-a80a-e94914bd6f9f"/><h3 id="257e80dd-c933-809c-8d71-ffa7bb78ae2e" class=""><strong>Invoice Items</strong></h3><table id="257e80dd-c933-8066-bf47-e4722d49d873" class="simple-table"><thead class="simple-table-header"><tr id="257e80dd-c933-80be-b034-e7a54c20d951"><th id="yGF^" class="simple-table-header-color simple-table-header"><strong>Column</strong></th><th id="MOuC" class="simple-table-header-color simple-table-header"><strong>Alias Name</strong></th><th id="Kg\z" class="simple-table-header-color simple-table-header"><strong>Type</strong></th><th id="_kh:" class="simple-table-header-color simple-table-header"><strong>Description</strong></th><th id="Gtic" class="simple-table-header-color simple-table-header"><strong>Linked To</strong></th></tr></thead><tbody><tr id="257e80dd-c933-803d-88c9-e601f31ff543"><td id="yGF^" class="">id</td><td id="MOuC" class="">Item ID</td><td id="Kg\z" class="">CHAR(36)</td><td id="_kh:" class="">Row ID</td><td id="Gtic" class="">PK</td></tr><tr id="257e80dd-c933-80e3-b927-e0733081f3f2"><td id="yGF^" class="">org_id</td><td id="MOuC" class="">Org ID</td><td id="Kg\z" class="">CHAR(36)</td><td id="_kh:" class="">Tenant boundary</td><td id="Gtic" class="">FK → organizations.id</td></tr><tr id="257e80dd-c933-805f-b930-f9c9fa4555b8"><td id="yGF^" class="">invoice_id</td><td id="MOuC" class="">Invoice</td><td id="Kg\z" class="">CHAR(36)</td><td id="_kh:" class="">Parent invoice</td><td id="Gtic" class="">FK → invoices.id</td></tr><tr id="257e80dd-c933-8084-ac84-f992a375ea75"><td id="yGF^" class="">description</td><td id="MOuC" class="">Description</td><td id="Kg\z" class="">VARCHAR(255)</td><td id="_kh:" class="">Line item text</td><td id="Gtic" class=""></td></tr><tr id="257e80dd-c933-80fc-8cb9-e07ac95e18bd"><td id="yGF^" class="">hsn_sac</td><td id="MOuC" class="">HSN/SAC</td><td id="Kg\z" class="">VARCHAR(10)</td><td id="_kh:" class="">Tax code</td><td id="Gtic" class=""></td></tr><tr id="257e80dd-c933-80f6-a0ea-f659950151e6"><td id="yGF^" class="">qty</td><td id="MOuC" class="">Quantity</td><td id="Kg\z" class="">DECIMAL(10,2)</td><td id="_kh:" class=""></td><td id="Gtic" class=""></td></tr><tr id="257e80dd-c933-8036-881d-e32d1f307aba"><td id="yGF^" class="">unit_price</td><td id="MOuC" class="">Unit Price</td><td id="Kg\z" class="">DECIMAL(14,2)</td><td id="_kh:" class=""></td><td id="Gtic" class=""></td></tr><tr id="257e80dd-c933-80e1-a8c3-cee80e26abb7"><td id="yGF^" class="">tax_rate</td><td id="MOuC" class="">GST %</td><td id="Kg\z" class="">DECIMAL(5,2)</td><td id="_kh:" class="">e.g., 5 / 12 / 18</td><td id="Gtic" class=""></td></tr><tr id="257e80dd-c933-8014-997f-cff2a457c28f"><td id="yGF^" class="">taxable_amount</td><td id="MOuC" class="">Taxable Amount</td><td id="Kg\z" class="">DECIMAL(14,2)</td><td id="_kh:" class="">qty * unit_price</td><td id="Gtic" class=""></td></tr><tr id="257e80dd-c933-809d-b644-d3ffb558d07c"><td id="yGF^" class="">cgst_amount</td><td id="MOuC" class="">CGST</td><td id="Kg\z" class="">DECIMAL(14,2)</td><td id="_kh:" class=""></td><td id="Gtic" class=""></td></tr><tr id="257e80dd-c933-806f-9a1b-eb3fc2029369"><td id="yGF^" class="">sgst_amount</td><td id="MOuC" class="">SGST</td><td id="Kg\z" class="">DECIMAL(14,2)</td><td id="_kh:" class=""></td><td id="Gtic" class=""></td></tr><tr id="257e80dd-c933-8079-a891-ffd88b1a0437"><td id="yGF^" class="">igst_amount</td><td id="MOuC" class="">IGST</td><td id="Kg\z" class="">DECIMAL(14,2)</td><td id="_kh:" class=""></td><td id="Gtic" class=""></td></tr></tbody></table><hr id="257e80dd-c933-8078-8c3e-dc70b4778eb8"/><h2 id="257e80dd-c933-809c-a3b2-c05298e1d509" class=""><strong>💰 Payments &amp; Ledger</strong></h2><blockquote id="257e80dd-c933-806c-8ba1-f4e390829858" class="">Modeling: Single payments table with types → Receivables, Expenses, Inbound Refunds (you pay customer), Outbound Refunds (vendor pays you).</blockquote><blockquote id="257e80dd-c933-8034-b00b-d897373f47a0" class="">Refunds link back to the<p id="257e80dd-c933-8014-a3b7-edda4e548c38" class=""><strong>original payment</strong></p></blockquote><h3 id="257e80dd-c933-80a0-a8a9-c502bc182761" class=""><strong>Payments (Unified Ledger)</strong></h3><table id="257e80dd-c933-8097-b76e-fadb82df7798" class="simple-table"><thead class="simple-table-header"><tr id="257e80dd-c933-801e-998b-c5674af40f84"><th id="FPtI" class="simple-table-header-color simple-table-header"><strong>Column</strong></th><th id="{?Wb" class="simple-table-header-color simple-table-header"><strong>Alias Name</strong></th><th id="e=^M" class="simple-table-header-color simple-table-header"><strong>Type</strong></th><th id=";{bq" class="simple-table-header-color simple-table-header"><strong>Description</strong></th><th id="ME&gt;D" class="simple-table-header-color simple-table-header"><strong>Linked To</strong></th></tr></thead><tbody><tr id="257e80dd-c933-8046-b029-f4c82c706400"><td id="FPtI" class="">id</td><td id="{?Wb" class="">Payment ID</td><td id="e=^M" class="">CHAR(36)</td><td id=";{bq" class="">Ledger row ID</td><td id="ME&gt;D" class="">PK</td></tr><tr id="257e80dd-c933-806a-ad87-fa84d056b9ec"><td id="FPtI" class="">org_id</td><td id="{?Wb" class="">Org ID</td><td id="e=^M" class="">CHAR(36)</td><td id=";{bq" class="">Tenant boundary</td><td id="ME&gt;D" class="">FK → organizations.id</td></tr><tr id="257e80dd-c933-80de-a2d5-e3197d74d848"><td id="FPtI" class="">booking_id</td><td id="{?Wb" class="">Booking</td><td id="e=^M" class="">CHAR(36)</td><td id=";{bq" class="">Optional tag</td><td id="ME&gt;D" class="">FK → bookings.id</td></tr><tr id="257e80dd-c933-80a7-b986-ff1c6a046840"><td id="FPtI" class="">customer_id</td><td id="{?Wb" class="">Customer</td><td id="e=^M" class="">CHAR(36)</td><td id=";{bq" class="">Payer/Payee (receivable/refund)</td><td id="ME&gt;D" class="">FK → customers.id</td></tr><tr id="257e80dd-c933-80ce-8df2-f3ae83465b2a"><td id="FPtI" class="">vendor_id</td><td id="{?Wb" class="">Vendor</td><td id="e=^M" class="">CHAR(36)</td><td id=";{bq" class="">Vendor (expense/refund)</td><td id="ME&gt;D" class="">FK → vendors.id</td></tr><tr id="257e80dd-c933-80f0-a6eb-efdfb309d1ff"><td id="FPtI" class="">related_invoice_id</td><td id="{?Wb" class="">Invoice</td><td id="e=^M" class="">CHAR(36)</td><td id=";{bq" class="">Link to invoice</td><td id="ME&gt;D" class="">FK → invoices.id</td></tr><tr id="257e80dd-c933-8059-ade6-e41c9b7c1ed6"><td id="FPtI" class="">refund_of_payment_id</td><td id="{?Wb" class="">Refund Of</td><td id="e=^M" class="">CHAR(36)</td><td id=";{bq" class="">Original payment (for refunds)</td><td id="ME&gt;D" class="">FK → payments.id</td></tr><tr id="257e80dd-c933-800c-b093-cc5f8aeb51ab"><td id="FPtI" class="">amount</td><td id="{?Wb" class="">Amount</td><td id="e=^M" class="">DECIMAL(14,2)</td><td id=";{bq" class="">Absolute value</td><td id="ME&gt;D" class=""></td></tr><tr id="257e80dd-c933-80e2-a78a-d5c3d531881d"><td id="FPtI" class="">currency</td><td id="{?Wb" class="">Currency</td><td id="e=^M" class="">VARCHAR(10)</td><td id=";{bq" class="">Matches booking/invoice</td><td id="ME&gt;D" class=""></td></tr><tr id="257e80dd-c933-80ed-b177-cea4b4590008"><td id="FPtI" class="">payment_type</td><td id="{?Wb" class="">Type</td><td id="e=^M" class="">ENUM</td><td id=";{bq" class="">RECEIVABLE / EXPENSE / REFUND_INBOUND / REFUND_OUTBOUND</td><td id="ME&gt;D" class=""></td></tr><tr id="257e80dd-c933-805d-a912-dab16c43b621"><td id="FPtI" class="">payment_mode</td><td id="{?Wb" class="">Mode</td><td id="e=^M" class="">ENUM</td><td id=";{bq" class="">CASH/CARD/UPI/NETBANKING/BANK_TRANSFER/CHEQUE/WALLET</td><td id="ME&gt;D" class=""></td></tr><tr id="257e80dd-c933-808b-aa72-fa1b909dbfdf"><td id="FPtI" class="">category</td><td id="{?Wb" class="">Category</td><td id="e=^M" class="">VARCHAR(50)</td><td id=";{bq" class="">ticketing/hotel/visa/platform_fee</td><td id="ME&gt;D" class=""></td></tr><tr id="257e80dd-c933-80e1-aa7b-febcda4dbfbc"><td id="FPtI" class="">notes</td><td id="{?Wb" class="">Notes</td><td id="e=^M" class="">TEXT</td><td id=";{bq" class="">Free text</td><td id="ME&gt;D" class=""></td></tr><tr id="257e80dd-c933-802e-bdfb-eab4c769148b"><td id="FPtI" class="">receipt_no</td><td id="{?Wb" class="">Receipt No.</td><td id="e=^M" class="">VARCHAR(100)</td><td id=";{bq" class="">Unique per org</td><td id="ME&gt;D" class="">Unique (org_id, receipt_no)</td></tr><tr id="257e80dd-c933-8005-8412-f58d92864981"><td id="FPtI" class="">from_account_id</td><td id="{?Wb" class="">From Account</td><td id="e=^M" class="">CHAR(36)</td><td id=";{bq" class="">Money source</td><td id="ME&gt;D" class="">FK → accounts.id</td></tr><tr id="257e80dd-c933-80ea-abae-ef76fccba0a9"><td id="FPtI" class="">to_account_id</td><td id="{?Wb" class="">To Account</td><td id="e=^M" class="">CHAR(36)</td><td id=";{bq" class="">Money destination</td><td id="ME&gt;D" class="">FK → accounts.id</td></tr><tr id="257e80dd-c933-803b-91b6-ed9092909d58"><td id="FPtI" class="">created_by</td><td id="{?Wb" class="">Created By</td><td id="e=^M" class="">CHAR(36)</td><td id=";{bq" class="">Entered by</td><td id="ME&gt;D" class="">FK → users.id</td></tr><tr id="257e80dd-c933-8073-97d8-df0e8aaf5db9"><td id="FPtI" class="">updated_by</td><td id="{?Wb" class="">Updated By</td><td id="e=^M" class="">CHAR(36)</td><td id=";{bq" class="">Edited by</td><td id="ME&gt;D" class="">FK → users.id</td></tr><tr id="257e80dd-c933-804a-882d-c0b3f875cf79"><td id="FPtI" class="">is_deleted</td><td id="{?Wb" class="">Deleted?</td><td id="e=^M" class="">BOOLEAN</td><td id=";{bq" class="">Soft delete</td><td id="ME&gt;D" class=""></td></tr><tr id="257e80dd-c933-8047-9a17-d1ca5947c91a"><td id="FPtI" class="">archived_at</td><td id="{?Wb" class="">Archived At</td><td id="e=^M" class="">TIMESTAMP</td><td id=";{bq" class="">If archived</td><td id="ME&gt;D" class=""></td></tr><tr id="257e80dd-c933-807d-96ec-fe2e5c49634c"><td id="FPtI" class="">created_at</td><td id="{?Wb" class="">Created At</td><td id="e=^M" class="">TIMESTAMP</td><td id=";{bq" class=""></td><td id="ME&gt;D" class=""></td></tr><tr id="257e80dd-c933-80df-ab71-f66f628ccb73"><td id="FPtI" class="">updated_at</td><td id="{?Wb" class="">Updated At</td><td id="e=^M" class="">TIMESTAMP</td><td id=";{bq" class=""></td><td id="ME&gt;D" class=""></td></tr></tbody></table><blockquote id="257e80dd-c933-80cc-a359-d2eec6e39ded" class="">Business effects:</blockquote><blockquote id="257e80dd-c933-80d6-8cb3-d9dd6252f832" class="">•<p id="257e80dd-c933-8081-a24a-c61394f358eb" class=""><strong>Receivable</strong></p><p id="257e80dd-c933-800d-94c9-cc92a5d92a2a" class=""><strong>Refund Inbound</strong></p></blockquote><blockquote id="257e80dd-c933-80d5-a589-c252a3a6e0bc" class="">•<p id="257e80dd-c933-8076-9796-fe7ae0f5374e" class=""><strong>Expense</strong></p><p id="257e80dd-c933-808c-a250-efaeb0acf5bc" class=""><strong>Refund Outbound</strong></p></blockquote><blockquote id="257e80dd-c933-80e3-970f-e6734a2f45e5" class="">• Use views or computed queries for Receivables Aging, Profitability, Vendor Expense Summary.</blockquote><hr id="257e80dd-c933-8095-9e66-eb62978d9ed0"/><h2 id="257e80dd-c933-80a3-ab8c-f31660ba8320" class=""><strong>Relationship Summary</strong></h2><ul id="257e80dd-c933-8063-aef6-de71ffb9d60b" class="bulleted-list"><li style="list-style-type:disc"><strong>users.org_id, customers.org_id, vendors.org_id, bookings.org_id, payments.org_id, invoices.org_id, files.org_id, accounts.org_id</strong> → <strong>FK → organizations.id</strong></li></ul><ul id="257e80dd-c933-8070-ac73-f80cef5cfaa1" class="bulleted-list"><li style="list-style-type:disc"><strong>auth_identities.user_id, auth_tokens.user_id, audit_logs.actor_id</strong> → <strong>FK → users.id</strong></li></ul><ul id="257e80dd-c933-800b-a201-e25519ccd9a7" class="bulleted-list"><li style="list-style-type:disc"><strong>customers.account_id, vendors.account_id</strong> → <strong>FK → accounts.id</strong></li></ul><ul id="257e80dd-c933-8052-8eea-ef4cd62e0ac1" class="bulleted-list"><li style="list-style-type:disc"><strong>bookings.customer_id</strong> → <strong>FK → customers.id</strong></li></ul><ul id="257e80dd-c933-80c9-95f5-f206b6650c66" class="bulleted-list"><li style="list-style-type:disc"><strong>booking_pax.booking_id, booking_itineraries.booking_id</strong> → <strong>FK → bookings.id</strong></li></ul><ul id="257e80dd-c933-805b-8910-e99fcb34fb89" class="bulleted-list"><li style="list-style-type:disc"><strong>booking_segments.itinerary_id</strong> → <strong>FK → booking_itineraries.id</strong></li></ul><ul id="257e80dd-c933-80e0-a88d-f066b081ef37" class="bulleted-list"><li style="list-style-type:disc"><strong>files.booking_id / customer_id / vendor_id / uploaded_by</strong> → <strong>FK → bookings/customers/vendors/users</strong></li></ul><ul id="257e80dd-c933-8052-be5d-f69892119108" class="bulleted-list"><li style="list-style-type:disc"><strong>invoices.booking_id / customer_id / vendor_id / linked_file_id</strong> → <strong>FK → bookings/customers/vendors/files</strong></li></ul><ul id="257e80dd-c933-80f9-854b-c8a3989e5ad4" class="bulleted-list"><li style="list-style-type:disc"><strong>invoice_items.invoice_id</strong> → <strong>FK → invoices.id</strong></li></ul><ul id="257e80dd-c933-809d-96c9-c36557290a3b" class="bulleted-list"><li style="list-style-type:disc"><strong>payments.booking_id / customer_id / vendor_id / related_invoice_id / refund_of_payment_id / from_account_id / to_account_id / created_by / updated_by</strong> → <strong>FKs</strong> to respective tables</li></ul><p id="257e80dd-c933-80a2-9e62-c0e990c1ea15" class="">
+</p><hr id="257e80dd-c933-8064-9f6d-e05f6d944a25"/><figure id="257e80dd-c933-8086-a7c2-f49deec5b16c" class="image"><a href="Dummy%20Database%20Design%20257e80ddc9338039aaeef9e26a2ff5a3/image.png"><img style="width:2px" src="Dummy%20Database%20Design%20257e80ddc9338039aaeef9e26a2ff5a3/image.png"/></a></figure></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
